@@ -242,6 +242,7 @@ function dinamicos(){
  document.querySelectorAll("[data-idade]").forEach(s=>{const i=idadeTxt(v(s.dataset.idade+"_idade"))||idadeTxt(v(s.dataset.idade));s.textContent=i||"[idade]";s.classList.toggle("falta",!i)});
  document.querySelectorAll("[data-emoshow]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoshow));s.textContent=l.length?"Emoções: "+l.join(", "):""});
  document.querySelectorAll("[data-emo]").forEach(s=>{const l=emocoesDe(v(s.dataset.emo));s.textContent=l.length?juntaE(l.slice(0,4)):"[desprotegido, rejeitado]";s.classList.toggle("falta",!l.length)});
+ document.querySelectorAll("[data-emolist]").forEach(s=>{const l=emocoesDe(v(s.dataset.emolist));s.textContent=l.length?juntaE(l)+".":""});
  document.querySelectorAll("[data-eco]").forEach(s=>{const raw=v(s.dataset.eco).trim(),M={pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco];let t=frasesChave(raw);
   s.textContent=t||(raw?"[nenhuma frase com emoção, \"quero\", \"queria\" ou \"sinto\" no relato da Memória "+M+"]":"[preencha a Memória "+M+"]");s.classList.toggle("falta",!t)})}
 document.querySelectorAll("[data-rg]").forEach(x=>x.oninput=()=>{if(A){A.rg=A.rg||{};A.rg[x.dataset.rg]=x.value;persist()}dinamicos()});
