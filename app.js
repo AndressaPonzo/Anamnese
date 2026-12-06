@@ -225,9 +225,18 @@ document.querySelectorAll("input[data-rgr]").forEach(x=>x.onchange=()=>{
  const k=x.dataset.rgr;
  if(x.checked)document.querySelectorAll('input[data-rgr="'+k+'"]').forEach(y=>{if(y!==x)y.checked=false});
  if(A){A.rg=A.rg||{};A.rg[k]=x.checked?x.value:"";persist()}});
+const EMOS=[["medo","medos?|assustad[oa]s?|medros[oa]s?"],["tristeza","tristezas?|tristes?"],["raiva","raivas?|raivos[oa]s?|brav[oa]s?"],["angústia","angustias?|angustiad[oa]s?|angustiantes?"],["frustração","frustracao|frustracoes|frustrad[oa]s?"],["abandono","abandonos?|abandonad[oa]s?"],["desespero","desesperos?|desesperad[oa]s?"],["vergonha","vergonhas?|envergonhad[oa]s?"],["solidão","solidao|solidoes"],["impotência","impotencias?|impotentes?"],["rejeição","rejeicao|rejeicoes|rejeitad[oa]s?"],["insegurança","insegurancas?|insegur[oa]s?"],["desamparo","desamparos?|desamparad[oa]s?"]];
+function emocoesDe(t){const x=String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),ach=[];
+ EMOS.forEach(([lb,src])=>{const m=x.match(new RegExp("\\b(?:"+src+")\\b"));if(m)ach.push([m.index,lb])});
+ /* culpa: só conta quando NÃO vem acompanhada do artigo "a" (ex.: "a culpa" não conta) */
+ for(const m of x.matchAll(/\b(a\s+)?(culpa|culpad[oa]s?)\b/g)){if(!m[1]){ach.push([m.index,"culpa"]);break}}
+ return ach.sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
+const juntaE=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:(l[0]||"");
 function dinamicos(){
  const v=k=>{const x=document.querySelector('[data-rg="'+k+'"]');return x?x.value:""};
  document.querySelectorAll("[data-idade]").forEach(s=>{const i=idadeTxt(v(s.dataset.idade+"_idade"))||idadeTxt(v(s.dataset.idade));s.textContent=i||"[idade]";s.classList.toggle("falta",!i)});
+ document.querySelectorAll("[data-emoshow]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoshow));s.textContent=l.length?"Emoções: "+l.join(", "):""});
+ document.querySelectorAll("[data-emo]").forEach(s=>{const l=emocoesDe(v(s.dataset.emo));s.textContent=l.length?juntaE(l.slice(0,4)):"[desprotegido, rejeitado]";s.classList.toggle("falta",!l.length)});
  document.querySelectorAll("[data-eco]").forEach(s=>{const t=v(s.dataset.eco).trim();s.textContent=t||"[preencha a Memória "+({pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco])+"]";s.classList.toggle("falta",!t)})}
 document.querySelectorAll("[data-rg]").forEach(x=>x.oninput=()=>{if(A){A.rg=A.rg||{};A.rg[x.dataset.rg]=x.value;persist()}dinamicos()});
 const sessaoTxt=()=>A?(A.sc||""):$("sc_cola").value;
