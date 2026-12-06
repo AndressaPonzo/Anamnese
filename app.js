@@ -232,12 +232,18 @@ function emocoesDe(t){const x=String(t||"").normalize("NFD").replace(/[\u0300-\u
  for(const m of x.matchAll(/\b(a\s+)?culpa\b/g)){if(!m[1]){ach.push([m.index,"culpa"]);break}}
  return ach.sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
 const juntaE=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:(l[0]||"");
+/* Só as frases do relato que têm emoção registrada ou as palavras quero / queria / sinto */
+function frasesChave(t){
+ const fr=String(t||"").replace(/([.!?…]+)\s+/g,"$1\n").split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);
+ const ok=f=>emocoesDe(f).length>0||/\b(quero|queria|sinto)\b/.test(f.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
+ return fr.filter(ok).join(" ")}
 function dinamicos(){
  const v=k=>{const x=document.querySelector('[data-rg="'+k+'"]');return x?x.value:""};
  document.querySelectorAll("[data-idade]").forEach(s=>{const i=idadeTxt(v(s.dataset.idade+"_idade"))||idadeTxt(v(s.dataset.idade));s.textContent=i||"[idade]";s.classList.toggle("falta",!i)});
  document.querySelectorAll("[data-emoshow]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoshow));s.textContent=l.length?"Emoções: "+l.join(", "):""});
  document.querySelectorAll("[data-emo]").forEach(s=>{const l=emocoesDe(v(s.dataset.emo));s.textContent=l.length?juntaE(l.slice(0,4)):"[desprotegido, rejeitado]";s.classList.toggle("falta",!l.length)});
- document.querySelectorAll("[data-eco]").forEach(s=>{const t=v(s.dataset.eco).trim();s.textContent=t||"[preencha a Memória "+({pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco])+"]";s.classList.toggle("falta",!t)})}
+ document.querySelectorAll("[data-eco]").forEach(s=>{const raw=v(s.dataset.eco).trim(),M={pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco];let t=frasesChave(raw);
+  s.textContent=t||(raw?"[nenhuma frase com emoção, \"quero\", \"queria\" ou \"sinto\" no relato da Memória "+M+"]":"[preencha a Memória "+M+"]");s.classList.toggle("falta",!t)})}
 document.querySelectorAll("[data-rg]").forEach(x=>x.oninput=()=>{if(A){A.rg=A.rg||{};A.rg[x.dataset.rg]=x.value;persist()}dinamicos()});
 const sessaoTxt=()=>A?(A.sc||""):$("sc_cola").value;
 const atualizaStatusScript=()=>{const el=$("sc_status");if(!el)return;const t=sessaoTxt();let ok=false;try{ok=!!(t.trim()&&partesSessao(t).script)}catch(e){}
