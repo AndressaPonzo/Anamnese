@@ -225,11 +225,11 @@ document.querySelectorAll("input[data-rgr]").forEach(x=>x.onchange=()=>{
  const k=x.dataset.rgr;
  if(x.checked)document.querySelectorAll('input[data-rgr="'+k+'"]').forEach(y=>{if(y!==x)y.checked=false});
  if(A){A.rg=A.rg||{};A.rg[k]=x.checked?x.value:"";persist()}});
-const EMOS=[["medo","medos?|assustad[oa]s?|medros[oa]s?"],["tristeza","tristezas?|tristes?"],["raiva","raivas?|raivos[oa]s?|brav[oa]s?"],["angústia","angustias?|angustiad[oa]s?|angustiantes?"],["frustração","frustracao|frustracoes|frustrad[oa]s?"],["abandono","abandonos?|abandonad[oa]s?"],["desespero","desesperos?|desesperad[oa]s?"],["vergonha","vergonhas?|envergonhad[oa]s?"],["solidão","solidao|solidoes"],["impotência","impotencias?|impotentes?"],["rejeição","rejeicao|rejeicoes|rejeitad[oa]s?"],["insegurança","insegurancas?|insegur[oa]s?"],["desamparo","desamparos?|desamparad[oa]s?"]];
+const EMOS=[["medo","medo"],["tristeza","tristeza"],["raiva","raiva"],["angústia","angustia"],["frustração","frustracao"],["abandono","abandono"],["desespero","desespero"],["vergonha","vergonha"],["solidão","solidao"],["impotência","impotencia"],["rejeição","rejeicao"],["insegurança","inseguranca"],["desamparo","desamparo"]];
 function emocoesDe(t){const x=String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),ach=[];
  EMOS.forEach(([lb,src])=>{const m=x.match(new RegExp("\\b(?:"+src+")\\b"));if(m)ach.push([m.index,lb])});
  /* culpa: só conta quando NÃO vem acompanhada do artigo "a" (ex.: "a culpa" não conta) */
- for(const m of x.matchAll(/\b(a\s+)?(culpa|culpad[oa]s?)\b/g)){if(!m[1]){ach.push([m.index,"culpa"]);break}}
+ for(const m of x.matchAll(/\b(a\s+)?culpa\b/g)){if(!m[1]){ach.push([m.index,"culpa"]);break}}
  return ach.sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
 const juntaE=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:(l[0]||"");
 function dinamicos(){
