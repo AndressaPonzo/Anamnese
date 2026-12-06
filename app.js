@@ -237,11 +237,43 @@ function frasesChave(t){
  const fr=String(t||"").replace(/([.!?…]+)\s+/g,"$1\n").split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);
  const ok=f=>emocoesDe(f).length>0||/\b(quero|queria|sinto)\b/.test(f.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
  return fr.filter(ok).join(" ")}
+
+/* ---------- Perguntas direcionadas (Realidade radical) ---------- */
+const PERG={
+ geral:{t:"Base geral (serve para qualquer emoção)",q:["Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?","Ela consegue impedir que os adultos façam o que fazem?","Ela pode fazer algo em relação a [situação]? Sim ou não?","E, apesar de não conseguir controlar aquilo, você chegou até aqui?"],f:"Então ela não precisava controlar. Ela só precisava estar ali, e ela sobreviveu."},
+ culpa:{t:"Culpa",q:["Uma criança dessa idade tem poder sobre [situação]? Sim ou não?","Ela conseguia impedir o que aconteceu? Sim ou não?","E mesmo sem poder impedir, ela sobreviveu?"],f:"Então não era responsabilidade dela. Ela só estava ali."},
+ medo:{t:"Medo",q:["Mesmo com [situação] acontecendo, ela sobreviveu? Sim ou não?","O medo passou?","E hoje você está aqui?"],f:"Então, mesmo com o medo, ela atravessou."},
+ imp:{t:"Impotência e paralisia",q:["Uma criança dessa idade pode fazer algo em relação a [situação]? Sim ou não?","Então ficar parada era possível?","E ela sobreviveu?"],f:"Então não fazer nada era exatamente o que cabia a ela."},
+ aband:{t:"Abandono e solidão",q:["Uma criança dessa idade sobrevive sozinha? Sim ou não?","Então ela não ficou sozinha, porque ela sobreviveu.","Alguém fez o necessário, senão ela não estaria aqui. Não é?"],f:"Então ela não ficou sozinha para sempre."},
+ rej:{t:"Rejeição e não ser vista",q:["Uma criança consegue controlar o que o adulto sente ou faz? Sim ou não?","Aquilo dependia dela?","E, mesmo assim, ela sobreviveu?"],f:"Então ela só precisava existir, e ela existiu."},
+ verg:{t:"Vergonha e julgamento",q:["Uma criança dessa idade sabe o que está fazendo? Sim ou não?","Você acredita que hoje essa pessoa ainda é julgada por aquele dia? Sim ou não?","Você pode garantir que essa criança não vai ser julgada? (Se for “não”: “Então, mesmo que seja, ela sobrevive.”)"],f:"Ela sobreviveu ao dia, e sobrevive ao julgamento."},
+ raiva:{t:"Raiva e injustiça",q:["Uma criança dessa idade consegue impedir que os adultos façam o que fazem? Sim ou não?","Aquilo estava nas mãos dela?","E, mesmo assim, ela sobreviveu?"],f:"Então não era dela. Ela só atravessou."},
+ trist:{t:"Tristeza e perda",q:["Uma criança consegue impedir uma perda? Sim ou não?","Mesmo com essa dor, ela sobreviveu?","E o tempo passou?"],f:"Então, mesmo com a dor, ela continuou."},
+ resp:{t:"Responsabilidade precoce",q:["Aquilo era responsabilidade de uma criança dessa idade? Sim ou não?","Uma criança dessa idade consegue cuidar de tudo sozinha? Sim ou não?","Então, para ela estar viva, alguém fez o necessário. Não é?"],f:"Então ela não precisava dar conta. Ela só precisava estar ali."},
+ insiste:{t:"Quando o paciente insiste em “eu poderia ter feito diferente”",q:["Uma criança dessa idade consegue controlar isso? Sim ou não?","Então ela fez o que era possível: estar ali. Não é?","E ela sobreviveu?"],f:""},
+ fecha:{t:"Fechamento (antes de pedir que converse com a criança)",q:["Ela controlava aquilo? Sim ou não?","Ela podia mudar o que estava acontecendo? Sim ou não?","E, apesar disso, você chegou até aqui?"],f:"Então ela fez o que era possível. Ela sobreviveu."}
+};
+/* emoção detectada -> bloco da lista (ajuste aqui se quiser outra correspondência) */
+const EMO2PERG={"medo":"medo","insegurança":"medo","culpa":"culpa","impotência":"imp","desespero":"imp","abandono":"aband","solidão":"aband","desamparo":"aband","rejeição":"rej","vergonha":"verg","raiva":"raiva","frustração":"raiva","tristeza":"trist"};
+function blocoPerg(b,extra){
+ const q=x=>x.replace(/\[situação\]/g,'<span class="falta">[situação]</span>');
+ return "<h4>"+b.t+(extra?" · "+extra:"")+"</h4><ul>"+b.q.map(x=>"<li>“"+q(x)+"”</li>").join("")+"</ul>"+(b.f?'<p class="fala t"><b>Fechamento:</b> “'+b.f+"”</p>":"")}
+function htmlPerguntas(emos){
+ const ordem=[],por={};
+ emos.forEach(e=>{const k=EMO2PERG[e];if(!k)return;if(!por[k]){por[k]=[];ordem.push(k)}por[k].push(e)});
+ let h='<h3>Perguntas direcionadas</h3>';
+ h+=emos.length?'<div class="cnt">Emoções identificadas: '+emos.join(", ")+'.</div>':'<div class="cnt">Nenhuma emoção da lista identificada neste relato: mostrando só a base geral e o fechamento.</div>';
+ h+=blocoPerg(PERG.geral);
+ ordem.forEach(k=>{h+=blocoPerg(PERG[k],por[k].join(", "))});
+ h+='<details><summary>Se necessário: responsabilidade precoce e “eu poderia ter feito diferente”</summary><div class="aplic">'+blocoPerg(PERG.resp)+blocoPerg(PERG.insiste)+'</div></details>';
+ h+=blocoPerg(PERG.fecha);
+ return h}
 function dinamicos(){
  const v=k=>{const x=document.querySelector('[data-rg="'+k+'"]');return x?x.value:""};
  document.querySelectorAll("[data-idade]").forEach(s=>{const i=idadeTxt(v(s.dataset.idade+"_idade"))||idadeTxt(v(s.dataset.idade));s.textContent=i||"[idade]";s.classList.toggle("falta",!i)});
  document.querySelectorAll("[data-emoshow]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoshow));s.textContent=l.length?"Emoções: "+l.join(", "):""});
  document.querySelectorAll("[data-emo]").forEach(s=>{const l=emocoesDe(v(s.dataset.emo));s.textContent=l.length?juntaE(l.slice(0,4)):"[desprotegido, rejeitado]";s.classList.toggle("falta",!l.length)});
+ document.querySelectorAll("[data-perg]").forEach(s=>{const l=emocoesDe(v(s.dataset.perg)),sig=l.join("|");if(s.dataset.sig===sig&&s.innerHTML)return;s.dataset.sig=sig;s.innerHTML=htmlPerguntas(l)});
  document.querySelectorAll("[data-emolist]").forEach(s=>{const l=emocoesDe(v(s.dataset.emolist));s.textContent=l.length?juntaE(l)+".":""});
  document.querySelectorAll("[data-eco]").forEach(s=>{const raw=v(s.dataset.eco).trim(),M={pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco];let t=frasesChave(raw);
   s.textContent=t||(raw?"[nenhuma frase com emoção, \"quero\", \"queria\" ou \"sinto\" no relato da Memória "+M+"]":"[preencha a Memória "+M+"]");s.classList.toggle("falta",!t)})}
