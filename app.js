@@ -1,6 +1,7 @@
 /* Ajusta a base fixa (idempotente): vale mesmo que o roteiros/base.js do site seja o antigo. */
 (function(){
  if(typeof BASE=="undefined")return;
+ BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q));
  const ini=BASE.ini,DBT="Dados básicos e contexto de vida",QT="Identificação da queixa principal";
  const dados=ini.find(x=>x.t==DBT),queixa=ini.find(x=>x.t==QT);
  const ab=ini.find(x=>x.t=="Abertura e acolhimento"||x.fala);
@@ -74,7 +75,7 @@ const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const faixa=b=>b.min!=null&&b.max!=null?b.min+" a "+b.max+" anos":b.max!=null?"até "+b.max+" anos":b.min!=null?"a partir de "+b.min+" anos":"qualquer idade";
 const rotulo=b=>b.dem+" · "+(b.sexo||"homem ou mulher")+" · "+faixa(b);
 const nq=g=>g.reduce((n,s)=>n+s.qs.length,0);
-const baseOf=b=>b.base||[...BASE.ini.map(x=>({t:x.t,q:x.q,p:"i"})),...BASE.fim.map(x=>({t:x.t,q:x.q,p:"f"}))];
+const baseOf=b=>(b.base||[...BASE.ini.map(x=>({t:x.t,q:x.q,p:"i"})),...BASE.fim.map(x=>({t:x.t,q:x.q,p:"f"}))]).filter(x=>!/Como você chegou até mim/.test(x.q));
 const cont=b=>(baseOf(b).length+nq(b.gen))+" perguntas no total"+(b.novas!=null?" · novas: "+b.novas:"");
 const ordem=(x,y)=>norm(x.dem).localeCompare(norm(y.dem),"pt-BR")||String(x.sexo).localeCompare(String(y.sexo))||((x.min??-1)-(y.min??-1))||((x.max??999)-(y.max??999));
 function atualizarDemandas(){const m=new Map();DB.bq.forEach(b=>{const k=norm(b.dem);if(k&&!m.has(k))m.set(k,b.dem.trim())});
@@ -229,9 +230,12 @@ function dinamicos(){
  document.querySelectorAll("[data-eco]").forEach(s=>{const t=v(s.dataset.eco).trim();s.textContent=t||"[preencha a Memória "+({pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco])+"]";s.classList.toggle("falta",!t)})}
 document.querySelectorAll("[data-rg]").forEach(x=>x.oninput=()=>{if(A){A.rg=A.rg||{};A.rg[x.dataset.rg]=x.value;persist()}dinamicos()});
 const sessaoTxt=()=>A?(A.sc||""):$("sc_cola").value;
+const atualizaStatusScript=()=>{const el=$("sc_status");if(!el)return;const t=sessaoTxt();let ok=false;try{ok=!!(t.trim()&&partesSessao(t).script)}catch(e){}
+ el.hidden=false;el.className="cnt";el.style.cssText="margin:12px 0;padding:12px 16px;border-radius:10px;color:#fff;font-weight:600;background:"+(ok?"#1e7e34":"#c0392b");
+ el.textContent=ok?"✔ Script de Confiança gerado":"✖ Script de Confiança não encontrado. A Parte 3 da página Suspiro fisiológico ficará vazia."};
 const vazio=m=>'<p class="cnt">'+m+"</p>";
 function carregarSessao(id){
- if(id=="pretalk"){$("sc_cola").value=A?A.sc||"":$("sc_cola").value;$("sc_aviso").hidden=!!A}
+ if(id=="pretalk"){$("sc_cola").value=A?A.sc||"":$("sc_cola").value;$("sc_aviso").hidden=!!A;atualizaStatusScript()}
  if(id=="devolutiva"){
   const t=sessaoTxt(),p=partesSessao(t);
   $("dv_texto").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Volte à página Explicação da Técnica antes de iniciar e cole a resposta no campo do final."):(p.achouMuro?"":vazio("Não encontrei “LISTA DO MURO” no texto colado. Mostrando o texto inteiro."))+htmlSessao(p.dev);
@@ -248,7 +252,7 @@ function carregarSessao(id){
   const t=sessaoTxt(),p=partesSessao(t);
   $("sc_muro").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Cole-a na página Explicação da Técnica antes de iniciar."):p.itens.length?p.itens.map(l=>"<p>"+md(l)+"</p>").join(""):vazio(p.achouMuro?"Encontrei “LISTA DO MURO”, mas não achei itens (linhas numeradas ou entre aspas) logo abaixo.":"Não encontrei “LISTA DO MURO” no texto colado.");
   $("sc_script").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Volte à página Explicação da Técnica antes de iniciar e cole a resposta no campo do final."):p.script?p.script.split(/\r?\n/).filter(l=>l.trim()).map(l=>"<p>“"+md(l.trim())+"”</p>").join(""):vazio("Não encontrei o Script de Confiança (item 3, Briefing pré-regressão) no texto colado.")}}
-$("sc_cola").oninput=()=>{if(A){A.sc=$("sc_cola").value;persist()}};
+$("sc_cola").oninput=()=>{if(A){A.sc=$("sc_cola").value;persist()}atualizaStatusScript()};
 $("sc_ok").oninput=()=>{if(A){A.fs=$("sc_ok").value;persist()}};
 $("sc_resp").oninput=()=>{if(A){A.rs=$("sc_resp").value;persist()}};
 $("voltarsuspiro").onclick=()=>show("suspiro");
