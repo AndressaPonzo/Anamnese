@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=37">
+<link rel="stylesheet" href="estilo.css?v=39">
 </head>
 <body>
 <main>
@@ -356,6 +356,10 @@
     <div class="card leitura">
       <h2>Parte 3 · Script de Confiança</h2>
       <div id="sc_script"></div>
+      <div id="sc_manual" hidden>
+        <div class="cnt" style="margin-top:10px">Preencha o Script de Confiança aqui (digite ou use o microfone).</div>
+        <textarea id="sc_man" data-voz style="min-height:160px;margin-top:8px" placeholder="Script de Confiança"></textarea>
+      </div>
     </div>
 
     <div class="card apoio">
@@ -737,11 +741,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 37</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 39</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=37"></script>
-<script src="parser.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<script src="roteiros/base.js?v=39"></script>
+<script src="parser.js?v=39"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

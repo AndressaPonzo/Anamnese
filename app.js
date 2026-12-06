@@ -21,7 +21,7 @@ const baixar=(txt,nome,tipo)=>{const a=document.createElement("a");a.href=URL.cr
 const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id)};
 
 /* ---------- Início ---------- */
-function home(){stop();A=null;$("sc_cola").value="";$("sc_ok").value="";$("sc_resp").value="";document.querySelectorAll("[data-rg]").forEach(x=>x.value="");document.querySelectorAll("input[data-rgr]").forEach(x=>x.checked=false);dinamicos();show("home");
+function home(){stop();A=null;$("sc_cola").value="";$("sc_ok").value="";$("sc_resp").value="";$("sc_man").value="";document.querySelectorAll("[data-rg]").forEach(x=>x.value="");document.querySelectorAll("input[data-rgr]").forEach(x=>x.checked=false);dinamicos();show("home");
  $("lista").innerHTML=DB.at.length?DB.at.slice().reverse().map(a=>`<div class="item"><div><b>${esc(a.nome||"Sem nome")}</b><br><span class="cnt">${esc(a.dem||"")} · ${new Date(a.d).toLocaleString("pt-BR")}</span></div><button data-o="${esc(a.id)}">Abrir</button><button data-x="${esc(a.id)}">Excluir</button></div>`).join(""):'<div class="cnt">Nenhum atendimento salvo neste aparelho.</div>'}
 $("lista").onclick=e=>{const o=e.target.dataset.o,x=e.target.dataset.x;
  if(o)abrir(o);
@@ -188,9 +188,10 @@ function partesSessao(t){
  const i=t.search(/LISTA DO MURO/i);
  const dev=(i>=0?t.slice(0,t.lastIndexOf("\n",i)+1):t).trim();
  let script="";
- const m=t.search(/SCRIPT DE CONFIAN[ÇC]A/);
- if(m>=0){const r=t.slice(m),q=r.search(/[“"]/);
-  if(q>=0){const resto=r.slice(q+1),f=resto.search(/[”"][ \t]*(\r?\n|$)/);script=(f>=0?resto.slice(0,f):resto).trim()}}
+ const reS=/SCRIPT DE CONFIAN[ÇC]\u0327?A/gi;let mm;
+ while(script===""&&(mm=reS.exec(t))){const r=t.slice(mm.index),q=r.search(/[“"]/);
+  if(q<0||q>200)continue;
+  const resto=r.slice(q+1),f=resto.search(/[”"][ \t]*(\r?\n|$)/);script=(f>=0?resto.slice(0,f):resto).trim()}
  let muro="";const itens=[];
  if(i>=0){
   const corpo=[];let coletando=true;
@@ -232,7 +233,7 @@ document.querySelectorAll("[data-rg]").forEach(x=>x.oninput=()=>{if(A){A.rg=A.rg
 const sessaoTxt=()=>A?(A.sc||""):$("sc_cola").value;
 const atualizaStatusScript=()=>{const el=$("sc_status");if(!el)return;const t=sessaoTxt();let ok=false;try{ok=!!(t.trim()&&partesSessao(t).script)}catch(e){}
  el.hidden=false;el.className="cnt";el.style.cssText="margin:12px 0;padding:12px 16px;border-radius:10px;color:#fff;font-weight:600;background:"+(ok?"#1e7e34":"#c0392b");
- el.textContent=ok?"✔ Script de Confiança gerado":"✖ Script de Confiança não encontrado. A Parte 3 da página Suspiro fisiológico ficará vazia."};
+ el.textContent=ok?"✔ Script de Confiança gerado":"✖ Script de Confiança não encontrado. A Parte 3 da página Suspiro fisiológico terá um campo para você preencher manualmente."};
 const vazio=m=>'<p class="cnt">'+m+"</p>";
 function carregarSessao(id){
  if(id=="pretalk"){$("sc_cola").value=A?A.sc||"":$("sc_cola").value;$("sc_aviso").hidden=!!A;atualizaStatusScript()}
@@ -251,8 +252,9 @@ function carregarSessao(id){
   $("sc_resp").value=A?A.rs||"":$("sc_resp").value;
   const t=sessaoTxt(),p=partesSessao(t);
   $("sc_muro").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Cole-a na página Explicação da Técnica antes de iniciar."):p.itens.length?p.itens.map(l=>"<p>"+md(l)+"</p>").join(""):vazio(p.achouMuro?"Encontrei “LISTA DO MURO”, mas não achei itens (linhas numeradas ou entre aspas) logo abaixo.":"Não encontrei “LISTA DO MURO” no texto colado.");
-  $("sc_script").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Volte à página Explicação da Técnica antes de iniciar e cole a resposta no campo do final."):p.script?p.script.split(/\r?\n/).filter(l=>l.trim()).map(l=>"<p>“"+md(l.trim())+"”</p>").join(""):vazio("Não encontrei o Script de Confiança (item 3, Briefing pré-regressão) no texto colado.")}}
+  $("sc_script").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Volte à página Explicação da Técnica antes de iniciar e cole a resposta no campo do final."):p.script?p.script.split(/\r?\n/).filter(l=>l.trim()).map(l=>"<p>“"+md(l.trim())+"”</p>").join(""):vazio("Não encontrei o Script de Confiança (item 3, Briefing pré-regressão) no texto colado. Preencha manualmente no campo abaixo.");const semScript=!(t.trim()&&p.script);$("sc_manual").hidden=!semScript;$("sc_man").value=A?A.scm||"":$("sc_man").value}}
 $("sc_cola").oninput=()=>{if(A){A.sc=$("sc_cola").value;persist()}atualizaStatusScript()};
+$("sc_man").oninput=()=>{if(A){A.scm=$("sc_man").value;persist()}};
 $("sc_ok").oninput=()=>{if(A){A.fs=$("sc_ok").value;persist()}};
 $("sc_resp").oninput=()=>{if(A){A.rs=$("sc_resp").value;persist()}};
 $("voltarsuspiro").onclick=()=>show("suspiro");
