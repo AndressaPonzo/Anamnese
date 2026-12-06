@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=39">
+<link rel="stylesheet" href="estilo.css?v=40">
 </head>
 <body>
 <main>
@@ -457,15 +457,23 @@
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li><li>“Tem algo a mais aí que você sente, está pensando ou percebendo e queira me falar?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">O que ela fala</div><textarea class="campo" data-rg="pp1" data-voz placeholder="Registre o que o paciente fala"></textarea>
+      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
+      <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp1_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp1_dn" value="noite"> Noite</label></p>
+      <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp1_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp1_sa" value="acompanhado"> Acompanhado</label></p>
+      <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp1_idade" placeholder="nº" style="width:80px"> anos</label></p>
+      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp1" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Memória C - Desça de novo</h3>
-      <p class="fala t">“Perceba a sensação de [desprotegido, rejeitado]. A gente já volta nessa memória dos <span data-idade="pp1"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos 6 anos, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Dia ou noite?”</p>
+      <p class="fala t">“Perceba a sensação de [desprotegido, rejeitado]. A gente já volta nessa memória dos <span data-idade="pp1"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos <span data-idade="pp1"></span>, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Dia ou noite?”</p>
       <details><summary>Perguntas</summary><div class="aplic">
 <ul><li>“Você tem a sensação de dia ou noite?”</li><li>“Você tem a sensação de estar sozinho ou acompanhado?”</li><li>“Qual a idade, mais ou menos?”</li><li>“O que está acontecendo aí?”</li><li>“Quais são os sentimentos aí?”</li></ul>
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="pp2" data-voz placeholder="Registre a resposta do paciente"></textarea>
+      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
+      <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp2_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp2_dn" value="noite"> Noite</label></p>
+      <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp2_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp2_sa" value="acompanhado"> Acompanhado</label></p>
+      <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp2_idade" placeholder="nº" style="width:80px"> anos</label></p>
+      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp2" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Memória D - Desça de novo</h3>
       <p class="fala t">“Perceba a sensação de [desprotegido, rejeitado]. A gente já volta nessa memória dos <span data-idade="pp2"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos <span data-idade="pp2"></span>, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Dia ou noite?”</p>
       <details><summary>Perguntas</summary><div class="aplic">
@@ -473,7 +481,11 @@
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="pp3" data-voz placeholder="Registre a resposta do paciente"></textarea>
+      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
+      <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp3_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp3_dn" value="noite"> Noite</label></p>
+      <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp3_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp3_sa" value="acompanhado"> Acompanhado</label></p>
+      <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp3_idade" placeholder="nº" style="width:80px"> anos</label></p>
+      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp3" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Pare de descer</h3>
       <p class="fala t">“Pode se desconectar da memória. Sente teu corpo aí na cadeira. Escuta minha voz, vai se conectando com o presente.”</p>
       <h3>Material que você utiliza</h3>
@@ -741,11 +753,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 39</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 40</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=39"></script>
-<script src="parser.js?v=39"></script>
-<script src="app.js?v=39"></script>
+<script src="roteiros/base.js?v=40"></script>
+<script src="parser.js?v=40"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
