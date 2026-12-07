@@ -1,7 +1,7 @@
 /* Ajusta a base fixa (idempotente): vale mesmo que o roteiros/base.js do site seja o antigo. */
 (function(){
  if(typeof BASE=="undefined")return;
- BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q));
+ BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q)&&!/Qual é a sua idade/i.test(x.q));
  const ini=BASE.ini,DBT="Dados básicos e contexto de vida",QT="Identificação da queixa principal";
  const dados=ini.find(x=>x.t==DBT),queixa=ini.find(x=>x.t==QT);
  const ab=ini.find(x=>x.t=="Abertura e acolhimento"||x.fala);
@@ -18,7 +18,7 @@ try{DB=JSON.parse(localStorage.getItem(K))||DB}catch(e){}
 DB.at=DB.at||[];DB.bq=DB.bq||[];
 const persist=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}};
 const baixar=(txt,nome,tipo)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo+";charset=utf-8"}));a.download=nome;a.click()};
-const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id)};
+const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="boasvindas"&&$("bv_prox"))$("bv_prox").textContent=A?"Dados básicos e contexto de vida →":"Anamnese – Entrevista de mapeamento →";if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id)};
 
 /* ---------- Início ---------- */
 function home(){stop();A=null;$("sc_cola").value="";$("sc_ok").value="";$("sc_resp").value="";$("sc_man").value="";document.querySelectorAll("[data-rg]").forEach(x=>x.value="");document.querySelectorAll("input[data-rgr]").forEach(x=>x.checked=false);dinamicos();show("home");
@@ -38,7 +38,7 @@ $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileRe
 const cmd=()=>"MODO PERGUNTAS — "+$("dem").value.trim()+($("sexo").value?", "+$("sexo").value:"")+($("idade").value?", "+$("idade").value+" anos":"")+($("ctx").value.trim()?", "+$("ctx").value.trim():"");
 const upd=()=>{$("cmd").value=cmd();listarBanco()};
 ["dem","sexo","idade","ctx"].forEach(x=>$(x).oninput=upd);
-$("novo").onclick=()=>{["nome","dem","idade","ctx","cola"].forEach(x=>$(x).value="");$("sexo").value="";$("ok").checked=false;upd();show("boasvindas")};
+$("novo").onclick=()=>{["nome","dem","idade","ctx","cola"].forEach(x=>$(x).value="");$("sexo").value="";$("ok").checked=false;upd();show("setup")};
 $("voltar1").onclick=()=>show("fluxo");$("voltar2").onclick=()=>show("setup");
 $("copiar").onclick=()=>{upd();$("cmd").select();
  (navigator.clipboard?navigator.clipboard.writeText($("cmd").value):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{$("copiar").textContent="Copiado ✓";setTimeout(()=>$("copiar").textContent="Copiar comando",1500)})};
@@ -121,7 +121,7 @@ function numerar(){let n=0;$("pv").querySelectorAll("input").forEach(c=>{c.nextE
 $("pv").onchange=numerar;
 $("montar").onclick=()=>{
  const s=[...$("pv").querySelectorAll("input:checked")].map(c=>{const{t,o,n,q,opt,fala}=items[c.dataset.k];return fala?{t,o,n,q,opt,fala}:{t,o,n,q,opt}}),id=Date.now().toString(36);
- DB.at.push({id,nome:$("nome").value.trim(),dem:cmd().replace("MODO PERGUNTAS — ",""),d:Date.now(),i:0,s,a:s.map(()=>"")});persist();abrir(id)};
+ DB.at.push({id,nome:$("nome").value.trim(),dem:cmd().replace("MODO PERGUNTAS — ",""),d:Date.now(),i:0,s,a:s.map(()=>"")});persist();abrir(id);show("boasvindas")};
 
 /* ---------- Atendimento (uma tela por seção) ---------- */
 let grupos=[],gi=0,recIdx=-1;
@@ -309,6 +309,7 @@ $("sc_ok").oninput=()=>{if(A){A.fs=$("sc_ok").value;persist()}};
 $("sc_resp").oninput=()=>{if(A){A.rs=$("sc_resp").value;persist()}};
 $("voltarsuspiro").onclick=()=>show("suspiro");
 
+$("bv_prox").onclick=()=>{stop();show(A?"atend":"setup")};
 /* ---------- Navegação do fluxo: qualquer botão com data-go ---------- */
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
  const p=b.dataset.go;stop();
