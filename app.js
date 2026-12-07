@@ -275,6 +275,7 @@ function dinamicos(){
  document.querySelectorAll("[data-emo]").forEach(s=>{const l=emocoesDe(v(s.dataset.emo));s.textContent=l.length?juntaE(l.slice(0,4)):"[desprotegido, rejeitado]";s.classList.toggle("falta",!l.length)});
  document.querySelectorAll("[data-perg]").forEach(s=>{const l=emocoesDe(v(s.dataset.perg)),sig=l.join("|");if(s.dataset.sig===sig&&s.innerHTML)return;s.dataset.sig=sig;s.innerHTML=htmlPerguntas(l)});
  document.querySelectorAll("[data-emoref]").forEach(s=>{const l=emocoesDe([v("ref1"),v("ref2"),v("recente")].join(". "));s.textContent=l.length?juntaE(l.slice(0,4)):"[sentimento]";s.classList.toggle("falta",!l.length)});
+ document.querySelectorAll("[data-emoq]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoq));s.textContent=l.length?" em relação a "+juntaE(l):""});
  document.querySelectorAll("[data-emolist]").forEach(s=>{const l=emocoesDe(v(s.dataset.emolist));s.textContent=l.length?juntaE(l)+".":""});
  document.querySelectorAll("[data-eco]").forEach(s=>{const raw=v(s.dataset.eco).trim(),M={pp1:"B",pp2:"C",pp3:"D"}[s.dataset.eco];let t=frasesChave(raw);
   s.textContent=t||(raw?"[nenhuma frase com emoção, \"quero\", \"queria\" ou \"sinto\" no relato da Memória "+M+"]":"[preencha a Memória "+M+"]");s.classList.toggle("falta",!t)})}

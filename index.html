@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=51">
+<link rel="stylesheet" href="estilo.css?v=52">
 </head>
 <body>
 <main>
@@ -136,6 +136,7 @@
 
     <div class="card leitura">
       <h2>Apresentação do Método</h2>
+      <details><summary><b>Mostrar a apresentação do método</b></summary><div class="aplic">
       <h3>Como funciona o nosso trabalho?</h3>
       <p>Você já percebeu que, muitas vezes, mesmo sabendo racionalmente que não precisa sentir medo, ansiedade, insegurança ou preocupação, seu corpo continua reagindo como se estivesse diante de uma ameaça?</p>
       <p>Por exemplo: você sabe que está tudo bem, mas sente o coração acelerar, um aperto no peito, tensão, vontade de fugir ou uma angústia que parece não ter explicação. Ou, às vezes, você gostaria de não ter determinado comportamento ou reação, mas acaba agindo de forma automática, de um jeito que não queria. Como se você não tivesse controle sobre si mesmo.</p>
@@ -160,6 +161,7 @@
       <p>Embora algumas pessoas associem esse tipo de trabalho à hipnose, nossa abordagem não utiliza a indução tradicional para colocar você em transe.</p>
       <p>Você não dorme, não perde a consciência nem deixa de ter controle sobre o que está acontecendo.</p>
       <p>Trabalhamos com sua atenção, suas sensações corporais e suas respostas emocionais. Você participa ativamente de todo o processo.</p>
+      </div></details>
     </div>
     <div class="row"><button class="p g" data-go="setup">Anamnese – Entrevista de mapeamento →</button><button data-go="fluxo">☰ Fluxo da sessão</button></div>
   </section>
@@ -387,6 +389,7 @@
       <h2>1. Memória referencial</h2>
       <h3>Memória A - Referencial</h3>
       <p>Escolha uma cena recente e real, relacionada à queixa do paciente.</p>
+      <details><summary><b>Tipo de queixa</b></summary>
       <div class="duas">
       <details><summary>Queixa emocional</summary><div class="aplic">
 <p>Procure o último episódio forte.</p>
@@ -405,6 +408,7 @@
 <p class="fala t">“A última vez que a sua mãe reclamou de tudo…”</p>
 </div></details>
       </div>
+      </details>
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Em quais situações isso costuma aparecer?</div><textarea class="campo" data-rg="sit" placeholder="Resposta do paciente na anamnese"></textarea>
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Qual sentimento aparece com mais intensidade nessas situações?</div><textarea class="campo" data-rg="sent" placeholder="Resposta do paciente na anamnese"></textarea>
       <p class="fala t">“Agora eu quero que você se conecte a essa emoção que você está sentindo e vá até uma situação recente e específica, uma ocasião em que você sentiu isso de maneira mais intensa, que tenha mexido bastante com você. Qual foi a última vez que você passou por isso?”</p>
@@ -554,8 +558,7 @@
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd1" placeholder="Registre o que o paciente falou para a criança"></textarea>
-<p>Você verifica o que foi dito, sem acrescentar uma história que a paciente não relatou.</p>
-<p class="fala t">“Na posição daquela experiência de <span data-idade="pp3"></span>, perceba novamente aquilo que você relatou. Como você se sente agora? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
+<p class="fala t">“Na posição daquela experiência de <span data-idade="pp3"></span>, perceba novamente aquilo que você relatou. Como você se sente agora<span data-emoq="pp3"></span>? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd3" placeholder="Registre a resposta do paciente"></textarea>
@@ -585,8 +588,7 @@
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr1" placeholder="Registre o que o paciente falou para a criança"></textarea>
-<p>Você verifica o que foi dito, sem acrescentar uma história que a paciente não relatou.</p>
-<p class="fala t">“Na posição daquela experiência de <span data-idade="pp2"></span>, perceba novamente aquilo que você relatou. Como você se sente agora? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
+<p class="fala t">“Na posição daquela experiência de <span data-idade="pp2"></span>, perceba novamente aquilo que você relatou. Como você se sente agora<span data-emoq="pp2"></span>? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr3" placeholder="Registre a resposta do paciente"></textarea>
@@ -616,8 +618,7 @@
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb1" placeholder="Registre o que o paciente falou para a criança"></textarea>
-<p>Você verifica o que foi dito, sem acrescentar uma história que a paciente não relatou.</p>
-<p class="fala t">“Na posição daquela experiência de <span data-idade="pp1"></span>, perceba novamente aquilo que você relatou. Como você se sente agora? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
+<p class="fala t">“Na posição daquela experiência de <span data-idade="pp1"></span>, perceba novamente aquilo que você relatou. Como você se sente agora<span data-emoq="pp1"></span>? De zero a dez, sendo dez totalmente neutro, qual nota você daria?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb3" placeholder="Registre a resposta do paciente"></textarea>
@@ -655,7 +656,6 @@
 <p class="fala p"><b>Paciente:</b> “Terminei.”</p>
 <p class="fala t"><b>Terapeuta:</b> “O que você falou para essa criança?”</p>
 <p class="fala p"><b>Paciente:</b> “Que ela não tinha como controlar o que estava acontecendo. Que ela não tinha culpa por aquilo. E que ela sobreviveu.”</p>
-<p>Você verifica o que foi dito, sem acrescentar uma história que a paciente não relatou.</p>
 <p>Agora, seguindo o procedimento descrito no guia, você pede que ela volte à posição da experiência e observe o que sente.</p>
 <p class="fala t"><b>Terapeuta:</b> “Na posição daquela experiência, perceba novamente aquilo que você relatou. Como você se sente agora?”</p>
 <p class="fala p"><b>Paciente:</b> “Um pouco melhor, mas ainda sinto medo.”</p>
@@ -755,11 +755,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 51</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 52</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
 <script src="roteiros/base.js?v=51"></script>
 <script src="parser.js?v=51"></script>
-<script src="app.js?v=51"></script>
+<script src="app.js?v=52"></script>
 </body>
 </html>
