@@ -126,21 +126,34 @@ $("montar").onclick=()=>{
 /* ---------- Atendimento (uma tela por seção) ---------- */
 let grupos=[],gi=0,recIdx=-1;
 const chaveT=t=>norm(String(t).replace(/^MODO PERGUNTAS\s*·\s*/i,""));
-function agrupar(){grupos=[];steps.forEach((s,k)=>{const u=grupos[grupos.length-1];if(u&&chaveT(steps[u[0]].t)==chaveT(s.t))u.push(k);else grupos.push([k])})}
+const ehRisco=t=>/so se surg/.test(chaveT(t));
+let ocultos=new Set(),temRisco=false;
+function agrupar(){const todos=[];steps.forEach((s,k)=>{const u=todos[todos.length-1];if(u&&chaveT(steps[u[0]].t)==chaveT(s.t))u.push(k);else todos.push([k])});
+ temRisco=todos.some(g=>ehRisco(steps[g[0]].t));
+ const esconde=temRisco&&A&&A.rv!==false;
+ ocultos=new Set();grupos=todos.filter(g=>{if(esconde&&ehRisco(steps[g[0]].t)){g.forEach(k=>ocultos.add(k));return false}return true})}
 function abrir(id){A=DB.at.find(x=>x.id==id);steps=A.s;agrupar();
  const k=Math.min(A.i||0,steps.length-1);
  gi=A.g!=null?Math.min(A.g,grupos.length-1):Math.max(0,grupos.findIndex(g=>g.includes(k)));
  show("atend");render()}
 function save(){if(!A)return;document.querySelectorAll("#blocos textarea").forEach(t=>{A.a[+t.dataset.i]=t.value.trim()});A.g=gi;A.i=grupos[gi][0];persist()}
+const corMuro=s=>{if(!/muro/.test(norm(s.t)))return"";const q=norm(s.q);
+ if(/^(se esse problema estivesse resolvido amanha|o que voce poderia fazer|como voce se sentiria|o que mudaria)/.test(q))return" azul";
+ if(/^(imagine que tudo isso|haveria alguma coisa|o que voce teria que enfrentar|alguem poderia ser afetado|se isso estivesse resolvido amanha de manha)/.test(q))return" verm";
+ if(/^(qual e o motivo mais importante|como voce colocaria esse motivo)/.test(q))return" dour";
+ return""};
 function render(){const g=grupos[gi],s0=steps[g[0]];
  $("sec").textContent=s0.t;$("obj").textContent=s0.o||"";
- let ult=null,num=steps.slice(0,g[0]).filter(x=>!x.fala).length;
+ let ult=null,num=steps.slice(0,g[0]).filter((x,j)=>!x.fala&&!ocultos.has(j)).length;
  $("blocos").innerHTML=g.map(k=>{const s=steps[k];
   if(s.fala)return'<div class="fala-ab">'+esc(s.q)+"</div>";
   num++;
   const nt=s.n&&s.n!==ult?(ult=s.n,'<div class="note">'+esc(s.n)+"</div>"):"";
-  return'<div class="qb"><div class="qtxt"><b>'+num+".</b> "+esc(s.q)+"</div>"+nt+'<button class="mic p" data-i="'+k+'">🎙️ Gravar resposta do paciente</button><textarea class="campo" data-i="'+k+'" placeholder="A resposta aparece aqui enquanto o paciente fala. Você pode editar."></textarea></div>'}).join("");
+  return'<div class="qb"><div class="qtxt"><b>'+num+".</b> "+esc(s.q)+"</div>"+nt+'<button class="mic p'+corMuro(s)+'" data-i="'+k+'">🎙️ Gravar resposta do paciente</button><textarea class="campo" data-i="'+k+'" placeholder="A resposta aparece aqui enquanto o paciente fala. Você pode editar."></textarea></div>'}).join("");
  $("blocos").querySelectorAll("textarea").forEach(t=>t.value=A.a[+t.dataset.i]||"");
+ const pg=grupos.find(x=>/^modo perguntas/.test(norm(steps[x[0]].t))&&!ehRisco(steps[x[0]].t));
+ if(temRisco&&pg&&pg===g){const l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox" id="rv"'+(A.rv!==false?" checked":"")+'><span><b>Risco de vida verificado</b></span>';$("blocos").append(l);
+  $("rv").onchange=e=>{stop();save();A.rv=e.target.checked;persist();const k0=g[0];agrupar();gi=Math.max(0,grupos.findIndex(x=>x.includes(k0)));render()}}
  $("cnt").textContent="Tela "+(gi+1)+" de "+grupos.length+" · respondidas: "+A.a.filter(Boolean).length;
  $("pb").style.width=((gi+1)/grupos.length*100)+"%";$("prev").disabled=gi==0;$("next").disabled=gi==grupos.length-1;$("msg").textContent=""}
 function stop(){on=false;recIdx=-1;if(rec){try{rec.stop()}catch(e){}}
@@ -167,7 +180,7 @@ const arquivo=()=>{const d=new Date(A.d);return"anamnese_"+A.nome.trim()[0].toUp
 function relatorio(){
  const d=new Date(A.d),ini=A.nome.trim()[0].toUpperCase()+".";
  let o="ANAMNESE\nPaciente: "+ini+"\nDemanda: "+A.dem+"\nData: "+d.toLocaleString("pt-BR")+"\n",last="";
- steps.forEach((s,n)=>{const a=A.a[n];if(s.opt&&!a)return;
+ steps.forEach((s,n)=>{const a=A.a[n];if((s.opt||ocultos.has(n))&&!a)return;
   if(s.t!=last){o+="\n=== "+s.t.toUpperCase()+" ===\n";last=s.t}
   o+="\n"+(s.q.includes("\n")?"Perguntas:\n- "+s.q.split("\n").join("\n- "):"Pergunta: "+s.q)+"\nResposta: "+(a||"(sem resposta)")+"\n"});
  return o}
