@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=50">
+<link rel="stylesheet" href="estilo.css?v=51">
 </head>
 <body>
 <main>
@@ -408,12 +408,12 @@
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Em quais situações isso costuma aparecer?</div><textarea class="campo" data-rg="sit" placeholder="Resposta do paciente na anamnese"></textarea>
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Qual sentimento aparece com mais intensidade nessas situações?</div><textarea class="campo" data-rg="sent" placeholder="Resposta do paciente na anamnese"></textarea>
       <p class="fala t">“Agora eu quero que você se conecte a essa emoção que você está sentindo e vá até uma situação recente e específica, uma ocasião em que você sentiu isso de maneira mais intensa, que tenha mexido bastante com você. Qual foi a última vez que você passou por isso?”</p>
-      <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="recente" data-voz placeholder="Resposta do paciente (digite ou use o microfone)"></textarea>
+      <div class="cnt" style="margin-top:10px">Resposta do paciente <b data-emoshow="recente" style="margin-left:8px"></b></div><textarea class="campo" data-rg="recente" data-voz placeholder="Resposta do paciente (digite ou use o microfone)"></textarea>
       <p class="fala t">“Agora quero que você volte àquela situação <b>*</b> que você me contou.<br>Você não vai apenas lembrar do que aconteceu. Imagine-se novamente naquele momento.”</p>
       <p class="fala t">“Você está aí. O que sente? Qual é a sensação? O que está acontecendo?”</p>
-      <div class="cnt" style="margin-top:10px">Respostas do paciente</div><textarea class="campo" data-rg="ref1" data-voz placeholder="Registre as respostas do paciente"></textarea>
+      <div class="cnt" style="margin-top:10px">Respostas do paciente <b data-emoshow="ref1" style="margin-left:8px"></b></div><textarea class="campo" data-rg="ref1" data-voz placeholder="Registre as respostas do paciente"></textarea>
       <p class="fala t">“Perceba as sensações do seu corpo, e me fala quais sentimentos aparecem? Que reações físicas você percebe? Quais pensamentos?”</p>
-      <div class="cnt" style="margin-top:10px">Respostas do paciente</div><textarea class="campo" data-rg="ref2" data-voz placeholder="Registre as respostas do paciente"></textarea>
+      <div class="cnt" style="margin-top:10px">Respostas do paciente <b data-emoshow="ref2" style="margin-left:8px"></b></div><textarea class="campo" data-rg="ref2" data-voz placeholder="Registre as respostas do paciente"></textarea>
       <details><summary>Aprofunde até o sentimento mais intenso</summary><div class="aplic">
 <p>Aprofunde até achar o sentimento mais intenso. Nunca confie no primeiro sentimento: o que aparece primeiro costuma ser o muro (a raiva, por exemplo), e por baixo está o fio (o medo).</p>
 <ul><li>“Medo do quê, exatamente?”</li><li>“E por baixo disso, o que mais você sente?”</li><li>“Tem mais alguma reação no corpo que aparece?”</li><li>“Se isso acontecer, o que você tem receio que possa acontecer?”</li><li>“Qual é o principal sentimento que está aí agora?”</li></ul>
@@ -451,7 +451,7 @@
     <div class="card apoio">
       <h2>2. Ponte ao passado</h2>
       <h3>Memória B</h3>
-      <p class="fala t">“Se conecte com esse [sentimento]. Eu vou contar de dez a um. Essa sensação te leva lá no passado, na primeira vez que você sentiu ele. Você não precisa lembrar de nada. Mesmo que você não lembre quando foi a primeira vez, o teu corpo já lembrou. Você não precisa ter certeza se é real ou não, apenas permita-se ir, porque a sensação já está no teu corpo. Voltando: dez, nove, oito. Essa sensação te leva lá para o passado. Sete, seis, cinco. Voltando. Quatro, três, dois, um.”</p>
+      <p class="fala t">“Se conecte com esse <span data-emoref>[sentimento]</span>. Eu vou contar de dez a um. Essa sensação te leva lá no passado, na primeira vez que você sentiu ele. Você não precisa lembrar de nada. Mesmo que você não lembre quando foi a primeira vez, o teu corpo já lembrou. Você não precisa ter certeza se é real ou não, apenas permita-se ir, porque a sensação já está no teu corpo. Voltando: dez, nove, oito. Essa sensação te leva lá para o passado. Sete, seis, cinco. Voltando. Quatro, três, dois, um.”</p>
       <details><summary>Perguntas</summary><div class="aplic">
 <ol><li>“Você tem a sensação de dia ou noite?”</li><li>“Você tem a sensação de estar sozinho ou acompanhado?”</li><li>“Qual a idade, mais ou menos?”</li><li>“O que está acontecendo aí?”</li><li>“Quais são os sentimentos aí?”</li></ol>
 <p><b>Aprofunde</b></p>
@@ -490,7 +490,6 @@
       <p class="fala t">“Pode se desconectar da memória. Sente teu corpo aí na cadeira. Escuta minha voz, vai se conectando com o presente.”</p>
       <h3>Material que você utiliza</h3>
       <ul><li>O sentimento mais intenso identificado na Memória referencial.</li><li>As respostas e os relatos que surgirem durante essa exploração.</li></ul>
-      <p class="aviso"><b>Importante:</b> os relatos obtidos nesse processo são experiências subjetivas do paciente, não comprovação de que os acontecimentos ocorreram exatamente daquela maneira.</p>
       <details><summary>Aplicação</summary><div class="aplic">
 <p>Agora você vai utilizar o sentimento identificado na memória referencial: desproteção.</p>
 <p>Você não vai sugerir uma idade, uma pessoa ou uma situação. Vai fazer as perguntas e aguardar as respostas da paciente.</p>
@@ -756,11 +755,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 50</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 51</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=50"></script>
-<script src="parser.js?v=50"></script>
-<script src="app.js?v=50"></script>
+<script src="roteiros/base.js?v=51"></script>
+<script src="parser.js?v=51"></script>
+<script src="app.js?v=51"></script>
 </body>
 </html>
