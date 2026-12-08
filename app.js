@@ -1,11 +1,11 @@
 /* Ajusta a base fixa (idempotente): vale mesmo que o roteiros/base.js do site seja o antigo. */
 (function(){
  if(typeof BASE=="undefined")return;
- BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q)&&!/Qual é a sua idade/i.test(x.q)&&!/Como é sua rotina no dia a dia/.test(x.q)&&!/^(Com quem você mora|Você tem filhos|Está em um relacionamento|Você tem irmãos|Seus pais são vivos|Como é sua relação com seu pai)/.test(x.q));
- const ini=BASE.ini,DBT="Dados básicos e contexto de vida",QT="Identificação da queixa principal";
- const dados=ini.find(x=>x.t==DBT),queixa=ini.find(x=>x.t==QT);
- const ab=ini.find(x=>x.t=="Abertura e acolhimento"||x.fala);
- if(ab&&dados){ab.t=DBT;ab.o=dados.o;ab.n=dados.n;ab.fala=true}
+ BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q)&&!/Qual é a sua idade/i.test(x.q)&&!/Como é sua rotina no dia a dia/.test(x.q)&&!/^(Com quem você mora|Você tem filhos|Está em um relacionamento|Você tem irmãos|Seus pais são vivos|Como é sua relação com seu pai|Você faz uso de alguma medicação|Já fez ou faz algum acompanhamento)/.test(x.q));
+ const ini=BASE.ini,QT="Identificação da queixa principal";
+ const ab=ini.find(x=>x.t=="Abertura e acolhimento"||x.fala),queixa=ini.find(x=>x.t==QT&&x!==ab);
+ /* o bloco "Dados básicos e contexto de vida" deixa de existir: a fala de abertura passa para o início de "Identificação da queixa principal" */
+ if(ab&&queixa){ini.splice(ini.indexOf(ab),1);ab.t=QT;ab.o=queixa.o;ab.n=queixa.n;ab.fala=true;ab.q="Você pode dizer: “Quero conhecer um pouco da sua história e entender o que você está buscando. Se alguma pergunta deixar você desconfortável, pode me falar.”";ini.splice(ini.indexOf(queixa),0,ab)}
  const i1=ini.findIndex(x=>x.q=="Seus pais são vivos?"),i2=ini.findIndex(x=>x.q.startsWith("Como é sua relação com seu pai e sua mãe"));
  if(i1>=0&&i2>=0){ini[i1].q+="\n"+ini[i2].q;ini.splice(i2,1)}
  const ip=ini.findIndex(x=>x.q.startsWith("O que fez você procurar ajuda"));
@@ -72,13 +72,16 @@ $("ler").onclick=()=>{
 
 /* ---------- Banco de perguntas ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-/* Perguntas que saíram de "Dados básicos" e vão para o fim do bloco que vem antes de "Triagem médica" (a IA o chama de "Abertura") */
+/* Perguntas que saíram de "Dados básicos" (o bloco deixou de existir): as de contexto de vida vão para o INÍCIO e medicação/acompanhamento para o FIM do bloco que vem antes de "Triagem médica" (a IA o chama de "Abertura") */
 const MOVIDAS=["Com quem você mora atualmente?","Você tem filhos? Quantos e quais as idades?","Está em um relacionamento atualmente?","Você tem irmãos? Qual é sua posição entre eles?","Seus pais são vivos?\nComo é sua relação com seu pai e sua mãe atualmente?"];
+const NOTA_DB="Anote especialmente as palavras usadas pela pessoa para explicar por que decidiu buscar ajuda.";
+const FINAIS=["Você faz uso de alguma medicação? Se sim, qual foi prescrita e por qual profissional?","Já fez ou faz algum acompanhamento psicológico, psiquiátrico ou outro tratamento? Como foi sua experiência?"];
 function injeta(g){g=Array.isArray(g)?g:[];
  let s=g.find(x=>/^abertura/.test(norm(x.t)));
  if(!s){const it=g.findIndex(x=>/triagem medica/.test(norm(x.t)));if(it>0)s=g[it-1]}
  if(!s){s={t:"Abertura",qs:[]};const it=g.findIndex(x=>/triagem medica/.test(norm(x.t)));if(it>=0)g.splice(it,0,s);else g=[s].concat(g)}
- MOVIDAS.forEach(q=>{if(!s.qs.some(x=>norm(x.q)==norm(q)))s.qs.push({q:q,n:"",opt:false})});
+ const tem=q=>s.qs.some(x=>norm(x.q)==norm(q));
+ s.qs=[...MOVIDAS.filter(q=>!tem(q)).map(q=>({q:q,n:"",opt:false})),...s.qs,...FINAIS.filter(q=>!tem(q)).map(q=>({q:q,n:NOTA_DB,opt:false}))];
  return g}
 /* Rótulo + pergunta no mesmo item: N. "Rótulo": "Pergunta" */
 function juntaRotulos(g,raw){
@@ -100,7 +103,7 @@ function juntaRotulos(g,raw){
 const faixa=b=>b.min!=null&&b.max!=null?b.min+" a "+b.max+" anos":b.max!=null?"até "+b.max+" anos":b.min!=null?"a partir de "+b.min+" anos":"qualquer idade";
 const rotulo=b=>b.dem+" · "+(b.sexo||"homem ou mulher")+" · "+faixa(b);
 const nq=g=>g.reduce((n,s)=>n+s.qs.length,0);
-const baseOf=b=>(b.base||[...BASE.ini.map(x=>({t:x.t,q:x.q,p:"i"})),...BASE.fim.map(x=>({t:x.t,q:x.q,p:"f"}))]).filter(x=>!/Como você chegou até mim|Qual é a sua idade|Como é sua rotina no dia a dia|^(Com quem você mora|Você tem filhos|Está em um relacionamento|Você tem irmãos|Seus pais são vivos|Como é sua relação com seu pai)/.test(x.q));
+const baseOf=b=>(b.base||[...BASE.ini.map(x=>({t:x.t,q:x.q,p:"i"})),...BASE.fim.map(x=>({t:x.t,q:x.q,p:"f"}))]).filter(x=>!/Como você chegou até mim|Qual é a sua idade|Como é sua rotina no dia a dia|^(Com quem você mora|Você tem filhos|Está em um relacionamento|Você tem irmãos|Seus pais são vivos|Como é sua relação com seu pai|Você faz uso de alguma medicação|Já fez ou faz algum acompanhamento)/.test(x.q));
 const cont=b=>(baseOf(b).length+nq(b.gen))+" perguntas no total"+(b.novas!=null?" · novas: "+b.novas:"");
 const ordem=(x,y)=>norm(x.dem).localeCompare(norm(y.dem),"pt-BR")||String(x.sexo).localeCompare(String(y.sexo))||((x.min??-1)-(y.min??-1))||((x.max??999)-(y.max??999));
 function atualizarDemandas(){const m=new Map();DB.bq.forEach(b=>{const k=norm(b.dem);if(k&&!m.has(k))m.set(k,b.dem.trim())});
