@@ -48,7 +48,7 @@ function validar(){
  if(!$("ok").checked){alert("Confirme o consentimento por escrito do paciente.");return false}
  return true}
 function previa(g,bd){
- gen=g;
+ g=injeta(g);gen=g;
  const off=t=>/fecho|muro/i.test(t);
  const vistos=new Set(),bi=[];
  bd.forEach(b=>b.gen.forEach(s=>s.qs.forEach(x=>{const k=norm(x.q);if(vistos.has(k))return;vistos.add(k);bi.push({src:"bd",st:s.t,t:"MODO PERGUNTAS · "+s.t,o:"",n:x.n,q:x.q,opt:x.opt,off:off(s.t)})})));
@@ -66,12 +66,36 @@ function previa(g,bd){
 $("ler").onclick=()=>{
  if(typeof parseRoteiro=="undefined")return alert("Faltam arquivos do site (parser.js). Envie todos os arquivos do pacote.");
  if(!validar())return;
- const g=parseRoteiro($("cola").value);
+ const g=juntaRotulos(parseRoteiro($("cola").value),$("cola").value);
  if(!g.length)return alert("Não encontrei perguntas no texto colado. Cole a resposta completa do MODO PERGUNTAS.");
  previa(g,achar())};
 
 /* ---------- Banco de perguntas ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+/* Perguntas que saíram de "Dados básicos" e vão para o fim de "Perguntas universais" */
+const UNIV_FIM=["Você tem filhos? Quantos e quais as idades?","Está em um relacionamento atualmente?","Você tem irmãos? Qual é sua posição entre eles?","Seus pais são vivos?"];
+function injeta(g){g=Array.isArray(g)?g:[];
+ let s=g.find(x=>/universais/.test(norm(x.t)));
+ if(!s){s={t:"Perguntas universais",qs:[]};g=g.concat([s])}
+ UNIV_FIM.forEach(q=>{if(!s.qs.some(x=>norm(x.q)==norm(q)))s.qs.push({q:q,n:"",opt:false})});
+ return g}
+/* Rótulo + pergunta no mesmo item: N. "Rótulo": "Pergunta" */
+function juntaRotulos(g,raw){
+ const rot=new Set();const re=/^\s*(?:\d+\s*[.)]\s*)?[“"']([^”"'\n]{2,100})[”"']\s*:\s*[“"']?.{5,}$/gm;let m;
+ const lim=s=>norm(String(s).replace(/^\s*\d+\s*[.)]\s*/,"").replace(/[“”"']/g,"").replace(/[:.\s]+$/,""));
+ while((m=re.exec(raw||"")))rot.add(lim(m[1]));
+ if(!rot.size)return g;
+ g.forEach(s=>{const novo=[];
+  for(let i=0;i<s.qs.length;i++){const x=s.qs[i],y=s.qs[i+1];
+   const linhas=String(x.q||"").split("\n"),cab=linhas[0];
+   if(y&&rot.has(lim(cab))&&!/\?/.test(cab)){
+    const resto=linhas.slice(1).join("\n").trim();
+    const pergunta=String(y.q||"").replace(/^\s*[“"']+/,"").replace(/[”"']+\s*$/,"").trim();
+    const rotulo=cab.replace(/^\s*\d+\s*[.)]\s*/,"").replace(/[“”"']/g,"").replace(/[:\s]+$/,"").trim();
+    novo.push({q:rotulo+": "+pergunta,n:[x.n,resto,y.n].filter(Boolean).join("\n"),opt:!!(x.opt||y.opt)});i++}
+   else novo.push(x)}
+  s.qs=novo});
+ return g}
 const faixa=b=>b.min!=null&&b.max!=null?b.min+" a "+b.max+" anos":b.max!=null?"até "+b.max+" anos":b.min!=null?"a partir de "+b.min+" anos":"qualquer idade";
 const rotulo=b=>b.dem+" · "+(b.sexo||"homem ou mulher")+" · "+faixa(b);
 const nq=g=>g.reduce((n,s)=>n+s.qs.length,0);
