@@ -1,11 +1,24 @@
+/* Ajustes de texto (idempotente): valem para a base, para atendimentos salvos e para o banco. */
+var RB7_MURO_O="Agora vamos fazer uma dinâmica conhecida como dinâmica do muro.\nÀs vezes a gente quer muito mudar uma coisa, mas uma parte nossa segura. É como se existisse um muro.\nDe um lado está você hoje, com esse problema. Do outro, a vida que você quer. E no meio esse muro, que é a sua queixa, esse comportamento, ele não é frescura nem falta de vontade. Ele pode estar ali para te proteger de algo que parece perigoso do outro lado.\nA gente não vai derrubar o muro à força, primeiro vamos entender o que ele está protegendo.\nPara isso eu vou fazer dois tipos de perguntas : o que ficaria bom se essa questão se resolvesse, e as previsões negativas, o que você teria que aguentar, se esse problema fosse resolvido. Não existe resposta certa. Pode dizer o que vier primeiro a sua mente. Por mais estranho que possa parecer. Vamos começar pelos pontos positivos.";
+function rb7Ajusta(lista,resp){
+ const A1="O que você poderia fazer ou viver que hoje não consegue?",R="O que mudaria na sua rotina?",F="Alguém poderia ser afetado se esse problema fosse resolvido?";
+ for(let k=lista.length-1;k>=0;k--){const s=lista[k];if(!s||typeof s.q!="string")continue;
+  if(/^Você pode dizer:\s*/.test(s.q))s.q=s.q.replace(/^Você pode dizer:\s*/,"");
+  const mu=/explora[cç][aã]o do muro/i.test(s.t||"");
+  if(mu&&"o" in s)s.o=RB7_MURO_O;
+  if(mu&&s.q.trim()==R){lista.splice(k,1);if(resp)resp.splice(k,1);continue}
+  if(mu&&s.q.trim()==A1)s.q=A1+"\n"+R;
+  if(mu&&s.q.trim()==F)s.q=F+"\nE a sua família o que poderia pensar?"}
+ return lista}
 /* Ajusta a base fixa (idempotente): vale mesmo que o roteiros/base.js do site seja o antigo. */
 (function(){
  if(typeof BASE=="undefined")return;
  BASE.ini=BASE.ini.filter(x=>!/Como você chegou até mim/.test(x.q)&&!/Qual é a sua idade/i.test(x.q)&&!/Como é sua rotina no dia a dia/.test(x.q)&&!/^(Com quem você mora|Você tem filhos|Está em um relacionamento|Você tem irmãos|Seus pais são vivos|Como é sua relação com seu pai|Você faz uso de alguma medicação|Já fez ou faz algum acompanhamento)/.test(x.q));
+ rb7Ajusta(BASE.ini);rb7Ajusta(BASE.fim);
  const ini=BASE.ini,QT="Identificação da queixa principal";
  const ab=ini.find(x=>x.t=="Abertura e acolhimento"||x.fala),queixa=ini.find(x=>x.t==QT&&x!==ab);
  /* o bloco "Dados básicos e contexto de vida" deixa de existir: a fala de abertura passa para o início de "Identificação da queixa principal" */
- if(ab&&queixa){ini.splice(ini.indexOf(ab),1);ab.t=QT;ab.o=queixa.o;ab.n=queixa.n;ab.fala=true;ab.q="Você pode dizer: “Quero conhecer um pouco da sua história e entender o que você está buscando. Se alguma pergunta deixar você desconfortável, pode me falar.”";ini.splice(ini.indexOf(queixa),0,ab)}
+ if(ab&&queixa){ini.splice(ini.indexOf(ab),1);ab.t=QT;ab.o=queixa.o;ab.n=queixa.n;ab.fala=true;ab.q="“Quero conhecer um pouco da sua história e entender o que você está buscando. Se alguma pergunta deixar você desconfortável, pode me falar.”";ini.splice(ini.indexOf(queixa),0,ab)}
  const i1=ini.findIndex(x=>x.q=="Seus pais são vivos?"),i2=ini.findIndex(x=>x.q.startsWith("Como é sua relação com seu pai e sua mãe"));
  if(i1>=0&&i2>=0){ini[i1].q+="\n"+ini[i2].q;ini.splice(i2,1)}
  const ip=ini.findIndex(x=>x.q.startsWith("O que fez você procurar ajuda"));
@@ -16,9 +29,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let DB={at:[]},A=null,steps=[],i=0,rec=null,on=false,gen=[],items=[];
 try{DB=JSON.parse(localStorage.getItem(K))||DB}catch(e){}
 DB.at=DB.at||[];DB.bq=DB.bq||[];
+DB.bq.forEach(b=>(b.gen||[]).forEach(s=>{s.qs=(s.qs||[]).filter(x=>!/^Está em um relacionamento atualmente\?$/.test(String(x.q).trim()))}));
 const persist=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}};
 const baixar=(txt,nome,tipo)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo+";charset=utf-8"}));a.download=nome;a.click()};
-const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="boasvindas"&&$("bv_prox"))$("bv_prox").textContent=A?"Dados básicos e contexto de vida →":"Anamnese – Entrevista de mapeamento →";if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id)};
+const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="boasvindas"&&$("bv_prox"))$("bv_prox").textContent=A?"Dados básicos e contexto de vida →":"Anamnese – Entrevista de mapeamento →";if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id);window.scrollTo(0,0)};
 
 /* ---------- Início ---------- */
 function home(){stop();A=null;$("sc_cola").value="";$("sc_ok").value="";$("sc_resp").value="";$("sc_man").value="";document.querySelectorAll("[data-rg]").forEach(x=>x.value="");document.querySelectorAll("input[data-rgr]").forEach(x=>x.checked=false);dinamicos();show("home");
@@ -38,14 +52,13 @@ $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileRe
 const cmd=()=>"MODO PERGUNTAS — "+$("dem").value.trim()+($("sexo").value?", "+$("sexo").value:"")+($("idade").value?", "+$("idade").value+" anos":"")+($("ctx").value.trim()?", "+$("ctx").value.trim():"");
 const upd=()=>{$("cmd").value=cmd();listarBanco()};
 ["dem","sexo","idade","ctx"].forEach(x=>$(x).oninput=upd);
-$("novo").onclick=()=>{["nome","dem","idade","ctx","cola"].forEach(x=>$(x).value="");$("sexo").value="";$("ok").checked=false;upd();show("setup")};
+$("novo").onclick=()=>{["nome","dem","idade","ctx","cola"].forEach(x=>$(x).value="");$("sexo").value="";upd();show("setup")};
 $("voltar1").onclick=()=>show("fluxo");$("voltar2").onclick=()=>show("setup");
 $("copiar").onclick=()=>{upd();$("cmd").select();
  (navigator.clipboard?navigator.clipboard.writeText($("cmd").value):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{$("copiar").textContent="Copiado ✓";setTimeout(()=>$("copiar").textContent="Copiar comando",1500)})};
 function validar(){
  if(typeof BASE=="undefined"){alert("Faltam arquivos do site (roteiros/base.js). Envie todos os arquivos do pacote.");return false}
  if(!$("nome").value.trim()||!$("dem").value.trim()){alert("Preencha o nome e a demanda.");return false}
- if(!$("ok").checked){alert("Confirme o consentimento por escrito do paciente.");return false}
  return true}
 function previa(g,bd){
  g=injeta(g);gen=g;
@@ -73,10 +86,11 @@ $("ler").onclick=()=>{
 /* ---------- Banco de perguntas ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 /* Perguntas que saíram de "Dados básicos" (o bloco deixou de existir): as de contexto de vida vão para o INÍCIO e medicação/acompanhamento para o FIM do bloco que vem antes de "Triagem médica" (a IA o chama de "Abertura") */
-const MOVIDAS=["Com quem você mora atualmente?","Você tem filhos? Quantos e quais as idades?","Está em um relacionamento atualmente?","Você tem irmãos? Qual é sua posição entre eles?","Seus pais são vivos?\nComo é sua relação com seu pai e sua mãe atualmente?"];
+const MOVIDAS=["Com quem você mora atualmente? Está em um relacionamento?","Você tem filhos? Quantos e quais as idades?","Você tem irmãos? Qual é sua posição entre eles?","Seus pais são vivos?\nComo é sua relação com seu pai e sua mãe atualmente?"];
 const NOTA_DB="Anote especialmente as palavras usadas pela pessoa para explicar por que decidiu buscar ajuda.";
 const FINAIS=["Você faz uso de alguma medicação? Se sim, qual foi prescrita e por qual profissional?","Já fez ou faz algum acompanhamento psicológico, psiquiátrico ou outro tratamento? Como foi sua experiência?"];
 function injeta(g){g=Array.isArray(g)?g:[];
+ g.forEach(s=>{s.qs=(s.qs||[]).filter(x=>!/^esta em um relacionamento atualmente\?$/.test(norm(x.q))&&norm(x.q)!="com quem voce mora atualmente?")});
  let s=g.find(x=>/^abertura/.test(norm(x.t)));
  if(!s){const it=g.findIndex(x=>/triagem medica/.test(norm(x.t)));if(it>0)s=g[it-1]}
  if(!s){s={t:"Abertura",qs:[]};const it=g.findIndex(x=>/triagem medica/.test(norm(x.t)));if(it>=0)g.splice(it,0,s);else g=[s].concat(g)}
@@ -160,7 +174,7 @@ function agrupar(){const todos=[];steps.forEach((s,k)=>{const u=todos[todos.leng
  temRisco=todos.some(g=>ehRisco(steps[g[0]].t));
  const esconde=temRisco&&A&&A.rv!==false;
  ocultos=new Set();grupos=todos.filter(g=>{if(esconde&&ehRisco(steps[g[0]].t)){g.forEach(k=>ocultos.add(k));return false}return true})}
-function abrir(id){A=DB.at.find(x=>x.id==id);steps=A.s;agrupar();
+function abrir(id){A=DB.at.find(x=>x.id==id);rb7Ajusta(A.s,A.a);steps=A.s;agrupar();
  const k=Math.min(A.i||0,steps.length-1);
  gi=A.g!=null?Math.min(A.g,grupos.length-1):Math.max(0,grupos.findIndex(g=>g.includes(k)));
  show("atend");render()}
@@ -170,7 +184,7 @@ const corMuro=s=>{if(!/muro/.test(norm(s.t)))return"";const q=norm(s.q);
  if(/^(imagine que tudo isso|haveria alguma coisa|o que voce teria que enfrentar|alguem poderia ser afetado|se isso estivesse resolvido amanha de manha)/.test(q))return" verm";
  if(/^(qual e o motivo mais importante|como voce colocaria esse motivo)/.test(q))return" dour";
  return""};
-function render(){const g=grupos[gi],s0=steps[g[0]];
+function render(){const g=grupos[gi],s0=steps[g[0]];$("obj").style.whiteSpace="pre-line";
  $("sec").textContent=s0.t;$("obj").textContent=s0.o||"";
  let ult=null,num=steps.slice(0,g[0]).filter((x,j)=>!x.fala&&!ocultos.has(j)).length;
  $("blocos").innerHTML=g.map(k=>{const s=steps[k];
@@ -179,7 +193,7 @@ function render(){const g=grupos[gi],s0=steps[g[0]];
   const nt=s.n&&s.n!==ult?(ult=s.n,'<div class="note">'+esc(s.n)+"</div>"):"";
   return'<div class="qb"><div class="qtxt"><b>'+num+".</b> "+esc(s.q)+"</div>"+nt+'<button class="mic p'+corMuro(s)+'" data-i="'+k+'">🎙️ Gravar resposta do paciente</button><textarea class="campo" data-i="'+k+'" placeholder="A resposta aparece aqui enquanto o paciente fala. Você pode editar."></textarea></div>'}).join("");
  $("blocos").querySelectorAll("textarea").forEach(t=>t.value=A.a[+t.dataset.i]||"");
- const pg=grupos.find(x=>/^modo perguntas/.test(norm(steps[x[0]].t))&&!ehRisco(steps[x[0]].t));
+ const pg=grupos.find(x=>chaveT(steps[x[0]].t)==norm("Identificação da queixa principal"))||grupos.find(x=>/^modo perguntas/.test(norm(steps[x[0]].t))&&!ehRisco(steps[x[0]].t));
  if(temRisco&&pg&&pg===g){const l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox" id="rv"'+(A.rv!==false?" checked":"")+'><span><b>Risco de vida verificado</b></span>';$("blocos").append(l);
   $("rv").onchange=e=>{stop();save();A.rv=e.target.checked;persist();const k0=g[0];agrupar();gi=Math.max(0,grupos.findIndex(x=>x.includes(k0)));render()}}
  $("cnt").textContent="Tela "+(gi+1)+" de "+grupos.length+" · respondidas: "+A.a.filter(Boolean).length;

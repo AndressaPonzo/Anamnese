@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=60">
+<link rel="stylesheet" href="estilo.css?v=61">
 <style>
 .mic.azul:not(.on){background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .mic.verm:not(.on){background:#c62828;border-color:#c62828;color:#fff}
@@ -113,7 +113,7 @@
     <div class="card leitura">
       <h2>Boas Vindas</h2>
       <p>Tudo bem? Seja muito bem-vindo(a).</p>
-      <p>Fico feliz de receber você aqui. Primeiramente, quero agradecer pela sua confiança e dizer que este é um espaço de acolhimento: você pode falar à vontade, no seu ritmo, e nada do que disser vai ser julgado. Eu vou te fazer algumas perguntas em alguns momentos e você pode abrir seu coração. Essa sessão tem duração aproximada de 1h30min. Os primeiros 40 a 50 minutos são focados na nossa conversa, o restante é dedicado à regressão.</p>
+      <p>Fico feliz de receber você aqui. Primeiramente, quero agradecer pela sua confiança e dizer que este é um espaço de acolhimento: você pode falar à vontade, no seu ritmo, e nada do que disser vai ser julgado. Eu vou te fazer algumas perguntas em alguns momentos e você pode abrir seu coração. Essa sessão tem duração aproximada de 1h30min. Os primeiros 40 a 50 minutos são focados na nossa conversa, o restante é dedicado à regressão. Você pode ficar tranquila(o) que vou acompanhando o tempo e te avisando.</p>
       <p><b>Me conta como você conheceu nosso trabalho?</b></p>
       <div class="cnt">Toque em Gravar e deixe o paciente responder. A fala vira texto aqui.</div>
       <textarea id="bv_conheceu" style="min-height:120px;margin-top:8px" placeholder="Resposta do paciente (por áudio ou digitada)"></textarea>
@@ -124,9 +124,9 @@
     <div class="card leitura">
       <h2>Explicação da sessão</h2>
       <p>Meu objetivo hoje é ajudar você a entender um pouco melhor como funciona o nosso trabalho. Para isso nosso primeiro encontro será dividido em alguns momentos:</p>
-      <p>Iniciamos com um bate papo para conhecer você melhor, compreender sua história, e identificar o que precisa ser trabalhado. Você pode ficar tranquila(o) que vou acompanhando o tempo e te avisando. Depois, vou explicar a técnica que utilizamos. E vou te trazer uma devolutiva do que identifiquei a partir da nossa conversa.</p>
+      <p>Iniciamos com um bate papo para conhecer você melhor, compreender sua história, e identificar o que precisa ser trabalhado. Depois, vou explicar a técnica que utilizamos. E vou te trazer uma devolutiva do que identifiquei a partir da nossa conversa.</p>
       <p>Feito isso, iniciaremos o procedimento terapêutico em si, com a regressão e a atualização de memória. Sendo esse o primeiro passo, não a resolução completa da demanda. Essa resolução falaremos logo em seguida quando conversaremos sobre a indicação de uma proposta de acompanhamento, com um protocolo mais adequado para uma resolução completa. E, concluímos a nossa sessão.</p>
-      <p>Durante a sessão tudo será anotado, então se por algum momento você me ver de cabeça baixa é porque estou fazendo as anotações.</p>
+      <p>Durante a sessão tudo será anotado, então se por algum momento você me vir de cabeça baixa é porque estou fazendo as anotações.</p>
       <p>Quero que você saiba que poderá tirar suas dúvidas durante todo o atendimento. Nosso trabalho será realizado em conjunto, com respeito à sua história, aos seus limites e ao seu tempo.</p>
       <p><b>Alguma dúvida? Podemos começar?</b></p>
       <div class="row" style="margin-top:12px"><a href="https://canva.link/vgd6feqniytakwr" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 16px;border:1px solid currentColor;border-radius:10px;color:inherit;font-weight:600;text-decoration:none">Abrir apresentação no Canva ↗</a></div>
@@ -175,12 +175,13 @@
         <input id="idade" type="number" min="0" max="120" placeholder="Idade (opcional)" class="g">
       </div>
       <input id="ctx" type="text" placeholder="Contexto (opcional)">
-      <label class="chk"><input type="checkbox" id="ok"><span>Tenho o consentimento por escrito do paciente para gravar, transcrever e processar.</span></label>
     </div>
     <div class="card f">
-      <h2>Banco de perguntas</h2>
-      <div class="cnt">Se houver perguntas salvas para a demanda, o sexo e a idade preenchidos acima, elas aparecem aqui. Toque em Usar para ir direto à prévia, sem os passos 1 e 2.</div>
-      <div id="bancolista"></div>
+      <details>
+        <summary style="cursor:pointer"><h2 style="display:inline;margin:0">Banco de perguntas</h2></summary>
+        <div class="cnt" style="margin-top:8px">Se houver perguntas salvas para a demanda, o sexo e a idade preenchidos acima, elas aparecem aqui. Toque em Usar para ir direto à prévia, sem os passos 1 e 2.</div>
+        <div id="bancolista"></div>
+      </details>
     </div>
     <div class="card f">
       <h2>1. Copie o comando</h2>
@@ -264,17 +265,6 @@
       <div class="cnt">A conversa prévia ajusta a expectativa para a pessoa não travar tentando “fazer certo”. Passe estes pontos e depois leia o texto abaixo.</div>
     </div>
 
-    <div class="card apoio">
-      <h2>O que combinar com o paciente</h2>
-      <ul>
-        <li>Não é hipnose de sugestão ou transe, nem relaxamento profundo. Ela fica consciente o tempo todo.</li>
-        <li>Ela não precisa ver imagem nenhuma. A gente trabalha com a sensação do corpo.</li>
-        <li>Pode vir uma memória que ela lembra ou uma que ela não lembra.</li>
-        <li>Quando vier uma que ela não lembra, vai parecer que está inventando. Mesmo assim, ela fala.</li>
-        <li>Nenhum dos dois sabe o que vai aparecer: “Por mais clareza que você tenha da sua história, e por mais experiência que eu tenha, vamos estar dispostos a nos surpreender. Independente do que aparecer, a gente não julga.”</li>
-      </ul>
-    </div>
-
     <div class="card">
       <h2>Resposta do MODO SESSÃO</h2>
       <div class="cnt">Cole aqui a resposta completa do MODO SESSÃO. Ela fica salva neste atendimento e alimenta as próximas páginas (devolutiva e script de confiança).</div>
@@ -291,6 +281,19 @@
       <p>Se vier uma lembrança, vai ser muito fácil de você me falar se é dia ou noite, se você está sozinho ou acompanhada, porque você lembrou de algo.</p>
       <p>Também que pode acontecer de você chegar e falar assim: ‘Andressa, eu não estou vendo nada, não lembrei de nada, mas eu tenho uma sensação de que é dia, eu tenho uma sensação de que é noite.’ E como é uma sensação, no começo pode parecer que você está inventando. Porém, mesmo assim me fale, porque como você não lembra, é normal a sensação de estar inventando. Mas você vai me falando: ‘sensação de dia, sensação de acompanhada(o), sensação de tal idade’. Deixe a sensação contar a história.</p>
       <p>Nesse caso, a sensação é a parte mais confiável que nós temos. A mente, ela prega umas peças na gente, a mente nos engana. É por isso que você sofre tanto aqui no presente: porque você cria projeções com a mente, e essas previsões alteram a forma que o teu corpo reage, um exemplo pode ser você quando você fica ansiosa(o). Então como a mente mente e o corpo não. É o corpo que a gente precisa solucionar. Então nós vamos deixar esse corpo trazer a resposta automática, trazer essa sensação à tona.”</p>
+    </div>
+
+    <div class="card apoio">
+      <details>
+        <summary style="cursor:pointer"><h2 style="display:inline;margin:0">O que combinar com o paciente</h2></summary>
+      <ul>
+        <li>Não é hipnose de sugestão ou transe, nem relaxamento profundo. Ela fica consciente o tempo todo.</li>
+        <li>Ela não precisa ver imagem nenhuma. A gente trabalha com a sensação do corpo.</li>
+        <li>Pode vir uma memória que ela lembra ou uma que ela não lembra.</li>
+        <li>Quando vier uma que ela não lembra, vai parecer que está inventando. Mesmo assim, ela fala.</li>
+        <li>Nenhum dos dois sabe o que vai aparecer: “Por mais clareza que você tenha da sua história, e por mais experiência que eu tenha, vamos estar dispostos a nos surpreender. Independente do que aparecer, a gente não julga.”</li>
+      </ul>
+      </details>
     </div>
 
     <div id="sc_status" hidden role="status"></div>
@@ -363,11 +366,13 @@
     </div>
 
     <div class="card apoio">
-      <h2>Parte 4 · Continuar o suspiro fisiológico</h2>
+      <details>
+        <summary style="cursor:pointer"><h2 style="display:inline;margin:0">Parte 4 · Continuar o suspiro fisiológico</h2></summary>
       <p>Continuar o suspiro fisiológico, sem transformar a respiração em uma indução ou em um exercício de relaxamento profundo.</p>
       <p>Perguntar ao paciente como ele se sente.</p>
       <p>Verificar duas coisas:</p>
       <ol><li>A paciente está observando o corpo?</li><li>Você está ativando com as palavras que ela própria utilizou?</li></ol>
+      </details>
     </div>
 
     <div class="row">
@@ -381,7 +386,6 @@
     <div class="card">
       <div class="sec">Etapa 6 da sessão</div>
       <h1>Regressão e Atualização de memórias</h1>
-      <div class="cnt">Conduza as quatro etapas na ordem. Em cada uma estão o que fazer, o que perguntar e o material do MODO SESSÃO que você usa.</div>
     </div>
     <div class="card apoio">
       <h2>1. Memória referencial</h2>
@@ -552,7 +556,7 @@
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
 </div></details>
-<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, sem pressa. Quando terminar, diga: terminei.”</p>
+<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, em voz alta, sem pressa. Quando terminar, diga: terminei.”</p>
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd1" placeholder="Registre o que o paciente falou para a criança"></textarea>
@@ -582,7 +586,7 @@
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
 </div></details>
-<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, sem pressa. Quando terminar, diga: terminei.”</p>
+<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, em voz alta, sem pressa. Quando terminar, diga: terminei.”</p>
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr1" placeholder="Registre o que o paciente falou para a criança"></textarea>
@@ -612,7 +616,7 @@
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
 </div></details>
-<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, sem pressa. Quando terminar, diga: terminei.”</p>
+<p class="fala t">“Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, em voz alta, sem pressa. Quando terminar, diga: terminei.”</p>
 <details><summary>Confira o que ela disse</summary><div class="aplic">
 <p class="fala t">“O que você falou para essa criança?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb1" placeholder="Registre o que o paciente falou para a criança"></textarea>
@@ -649,7 +653,7 @@
 <p class="fala t"><b>Terapeuta:</b> “E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</p>
 <p class="fala p"><b>Paciente:</b> “Sim.”</p>
 <p>Agora você solicita que ela fale com a criança a partir do conhecimento que possui hoje.</p>
-<p class="fala t"><b>Terapeuta:</b> “Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, sem pressa. Quando terminar, diga: terminei.”</p>
+<p class="fala t"><b>Terapeuta:</b> “Peço que você conte para essa criança apenas aquilo que sabe ser verdade hoje.<br>Você é ela no futuro. Você é a prova de que ela sobreviveu.<br>Não precisa inventar nada, nem dizer que algo aconteceu de outra maneira.<br>Conte a verdade para ela, em voz alta, sem pressa. Quando terminar, diga: terminei.”</p>
 <p>Você fica em silêncio e aguarda.</p>
 <p class="fala p"><b>Paciente:</b> “Terminei.”</p>
 <p class="fala t"><b>Terapeuta:</b> “O que você falou para essa criança?”</p>
@@ -753,11 +757,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 60</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 61</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=60"></script>
-<script src="parser.js?v=60"></script>
-<script src="app.js?v=60"></script>
+<script src="roteiros/base.js?v=61"></script>
+<script src="parser.js?v=61"></script>
+<script src="app.js?v=61"></script>
 </body>
 </html>
