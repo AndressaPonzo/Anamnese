@@ -323,7 +323,22 @@ function htmlPerguntas(emos){
  h+='<details><summary>Se necessário: responsabilidade precoce e “eu poderia ter feito diferente”</summary><div class="aplic">'+blocoPerg(PERG.resp)+blocoPerg(PERG.insiste)+'</div></details>';
  h+=blocoPerg(PERG.fecha);
  return h}
+function emosSusp(){const t=A?(A.rs||""):($("sc_resp")?$("sc_resp").value:"");return emocoesDe(t)}
+function negritoEmo(raw){
+ raw=String(raw||"");const nm=[],ix=[];
+ for(let k=0;k<raw.length;k++){const c=raw[k].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();for(const ch of c){nm.push(ch);ix.push(k)}}
+ const x=nm.join(""),mk=new Array(raw.length).fill(false);
+ EMOS.forEach(([lb,src])=>{for(const m of x.matchAll(new RegExp("\\b(?:"+src+")\\b","g")))for(let k=m.index;k<m.index+m[0].length;k++)mk[ix[k]]=true});
+ for(const m of x.matchAll(/\b(a\s+)?culpa\b/g)){if(m[1])continue;for(let k=m.index;k<m.index+m[0].length;k++)mk[ix[k]]=true}
+ let o="",ab=false;
+ for(let k=0;k<raw.length;k++){if(mk[k]&&!ab){o+="<b>";ab=true}if(!mk[k]&&ab){o+="</b>";ab=false}o+=esc(raw[k])}
+ return o+(ab?"</b>":"")}
 function dinamicos(){
+ const l0=emosSusp();
+ if($("sc_emos"))$("sc_emos").textContent=l0.length?"Emoções: "+l0.join(", "):"";
+ if($("rg_emos"))$("rg_emos").value=l0.join(", ");
+ document.querySelectorAll("[data-ecofull]").forEach(s=>{const k=s.dataset.ecofull,x=document.querySelector('[data-rg="'+k+'"]'),raw=x?x.value:"",M={pp1:"B",pp2:"C",pp3:"D"}[k];
+  s.innerHTML=raw.trim()?negritoEmo(raw.trim()):'<span class="falta">[preencha a Memória '+M+']</span>'});
  const v=k=>{const x=document.querySelector('[data-rg="'+k+'"]');return x?x.value:""};
  document.querySelectorAll("[data-idade]").forEach(s=>{const i=idadeTxt(v(s.dataset.idade+"_idade"))||idadeTxt(v(s.dataset.idade));s.textContent=i||"[idade]";s.classList.toggle("falta",!i)});
  document.querySelectorAll("[data-emoshow]").forEach(s=>{const l=emocoesDe(v(s.dataset.emoshow));s.textContent=l.length?"Emoções: "+l.join(", "):""});
@@ -354,14 +369,14 @@ function carregarSessao(id){
   dinamicos();
   $("rg_muro").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Cole-a na página Explicação da Técnica antes de iniciar."):p.muro?htmlSessao(p.muro):vazio("Não encontrei a Lista do Muro no texto colado.")}
  if(id=="suspiro"){
-  $("sc_resp").value=A?A.rs||"":$("sc_resp").value;
+  $("sc_resp").value=A?A.rs||"":$("sc_resp").value;dinamicos();
   const t=sessaoTxt(),p=partesSessao(t);
   $("sc_muro").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Cole-a na página Explicação da Técnica antes de iniciar."):p.itens.length?p.itens.map(l=>"<p>"+md(l)+"</p>").join(""):vazio(p.achouMuro?"Encontrei “LISTA DO MURO”, mas não achei itens (linhas numeradas ou entre aspas) logo abaixo.":"Não encontrei “LISTA DO MURO” no texto colado.");
   $("sc_script").innerHTML=!t.trim()?vazio("Nenhuma resposta do MODO SESSÃO foi colada. Volte à página Explicação da Técnica antes de iniciar e cole a resposta no campo do final."):p.script?p.script.split(/\r?\n/).filter(l=>l.trim()).map(l=>"<p>“"+md(l.trim())+"”</p>").join(""):vazio("Não encontrei o Script de Confiança (item 3, Briefing pré-regressão) no texto colado. Preencha manualmente no campo abaixo.");const semScript=!(t.trim()&&p.script);$("sc_manual").hidden=!semScript;$("sc_man").value=A?A.scm||"":$("sc_man").value}}
 $("sc_cola").oninput=()=>{if(A){A.sc=$("sc_cola").value;persist()}atualizaStatusScript()};
 $("sc_man").oninput=()=>{if(A){A.scm=$("sc_man").value;persist()}};
 $("sc_ok").oninput=()=>{if(A){A.fs=$("sc_ok").value;persist()}};
-$("sc_resp").oninput=()=>{if(A){A.rs=$("sc_resp").value;persist()}};
+$("sc_resp").oninput=()=>{if(A){A.rs=$("sc_resp").value;persist()}dinamicos()};
 $("voltarsuspiro").onclick=()=>show("suspiro");
 
 $("bv_prox").onclick=()=>{stop();show(A?"atend":"setup")};

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=61">
+<link rel="stylesheet" href="estilo.css?v=62">
 <style>
 .mic.azul:not(.on){background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .mic.verm:not(.on){background:#c62828;border-color:#c62828;color:#fff}
@@ -265,13 +265,6 @@
       <div class="cnt">A conversa prévia ajusta a expectativa para a pessoa não travar tentando “fazer certo”. Passe estes pontos e depois leia o texto abaixo.</div>
     </div>
 
-    <div class="card">
-      <h2>Resposta do MODO SESSÃO</h2>
-      <div class="cnt">Cole aqui a resposta completa do MODO SESSÃO. Ela fica salva neste atendimento e alimenta as próximas páginas (devolutiva e script de confiança).</div>
-      <div class="cnt" id="sc_aviso" hidden>Nenhum atendimento aberto: o texto colado não será salvo.</div>
-      <textarea id="sc_cola" style="min-height:220px;margin-top:8px" placeholder="Cole a resposta completa do MODO SESSÃO"></textarea>
-    </div>
-
     <div class="card leitura">
       <h2>A conversa prévia</h2>
       <div class="cnt">Leia com calma, em voz alta, antes da primeira regressão. Troque o exemplo do sentimento (<span class="vermelho">raiva</span>) pelo que fizer sentido para o paciente.</div>
@@ -281,6 +274,13 @@
       <p>Se vier uma lembrança, vai ser muito fácil de você me falar se é dia ou noite, se você está sozinho ou acompanhada, porque você lembrou de algo.</p>
       <p>Também que pode acontecer de você chegar e falar assim: ‘Andressa, eu não estou vendo nada, não lembrei de nada, mas eu tenho uma sensação de que é dia, eu tenho uma sensação de que é noite.’ E como é uma sensação, no começo pode parecer que você está inventando. Porém, mesmo assim me fale, porque como você não lembra, é normal a sensação de estar inventando. Mas você vai me falando: ‘sensação de dia, sensação de acompanhada(o), sensação de tal idade’. Deixe a sensação contar a história.</p>
       <p>Nesse caso, a sensação é a parte mais confiável que nós temos. A mente, ela prega umas peças na gente, a mente nos engana. É por isso que você sofre tanto aqui no presente: porque você cria projeções com a mente, e essas previsões alteram a forma que o teu corpo reage, um exemplo pode ser você quando você fica ansiosa(o). Então como a mente mente e o corpo não. É o corpo que a gente precisa solucionar. Então nós vamos deixar esse corpo trazer a resposta automática, trazer essa sensação à tona.”</p>
+    </div>
+
+    <div class="card">
+      <h2>Resposta do MODO SESSÃO</h2>
+      <div class="cnt">Cole aqui a resposta completa do MODO SESSÃO. Ela fica salva neste atendimento e alimenta as próximas páginas (devolutiva e script de confiança).</div>
+      <div class="cnt" id="sc_aviso" hidden>Nenhum atendimento aberto: o texto colado não será salvo.</div>
+      <textarea id="sc_cola" style="min-height:220px;margin-top:8px" placeholder="Cole a resposta completa do MODO SESSÃO"></textarea>
     </div>
 
     <div class="card apoio">
@@ -346,14 +346,14 @@
     <div class="card leitura">
       <h2>Parte 2 · Palavras-âncora:</h2> 
       <h2>me fale o que está sentindo quando</h2>
-      <h2>O que teria que aguentar</h2>
+      <p><b>Vou dizer algumas frases ditas por você, quero você as ouças e perceba o que acontece no seu corpo e os sentimentos que surgem.</b></p>
       <p>“Quando você fala ___, perceba o que acontece no seu corpo.<br>Quando fala ___, observe o que aparece.<br>Quando pensa ___, perceba o que sente.”</p>
       <div class="cnt" style="margin-top:12px">Use os itens da Lista do Muro, vindos da resposta do MODO SESSÃO:</div>
       <div id="sc_muro"></div>
-      <p><b>“E quando fala sobre ___, observe o seu corpo e fale o que ele está sentindo.”</b></p>
-      <textarea id="sc_resp" style="margin-top:8px" placeholder="Registre aqui a resposta do paciente"></textarea>
-      <div class="cnt" style="margin-top:12px">Aguarde a resposta do paciente e complemente:</div>
-      <p>“Perceba essa sensação. Não precisa mudar nada. Apenas observe.”</p>
+      <p><b>“Observe o seu corpo e fale o que ele está sentindo? Qual frase mexe mais com você?”</b></p>
+      <textarea id="sc_resp" data-voz style="margin-top:8px" placeholder="Registre aqui a resposta do paciente"></textarea>
+      <div class="cnt" style="margin-top:12px">Aguarde a resposta do paciente e complemente: <b id="sc_emos" style="margin-left:8px"></b></div>
+      <p>“Perceba essa sensação. Não precisa mudar nada. Apenas observe. Continue respirando. Puxa o ar duas vezes e solta devagar.”</p>
     </div>
 
     <div class="card leitura">
@@ -413,9 +413,10 @@
       </details>
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Em quais situações isso costuma aparecer?</div><textarea class="campo" data-rg="sit" placeholder="Resposta do paciente na anamnese"></textarea>
       <div class="cnt" style="margin-top:10px">Resposta da anamnese: Qual sentimento aparece com mais intensidade nessas situações?</div><textarea class="campo" data-rg="sent" placeholder="Resposta do paciente na anamnese"></textarea>
+      <div class="cnt" style="margin-top:10px">Emoções que apareceram no Suspiro fisiológico</div><textarea id="rg_emos" class="campo" readonly rows="1" style="min-height:0;height:40px;resize:none" placeholder="Nenhuma emoção identificada na resposta do Suspiro fisiológico"></textarea>
       <p class="fala t">“Agora eu quero que você se conecte a essa emoção que você está sentindo e vá até uma situação recente e específica, uma ocasião em que você sentiu isso de maneira mais intensa, que tenha mexido bastante com você. Qual foi a última vez que você passou por isso?”</p>
       <div class="cnt" style="margin-top:10px">Resposta do paciente <b data-emoshow="recente" style="margin-left:8px"></b></div><textarea class="campo" data-rg="recente" data-voz placeholder="Resposta do paciente (digite ou use o microfone)"></textarea>
-      <p class="fala t">“Agora quero que você volte àquela situação <b>*</b> que você me contou.<br>Você não vai apenas lembrar do que aconteceu. Imagine-se novamente naquele momento.”</p>
+      <p class="fala t">“Agora quero que você volte a essa situação que você contou.<br>Você não vai apenas lembrar do que aconteceu. Imagine-se novamente naquele momento.”</p>
       <p class="fala t">“Você está aí. O que sente? Qual é a sensação? O que está acontecendo?”</p>
       <div class="cnt" style="margin-top:10px">Respostas do paciente <b data-emoshow="ref1" style="margin-left:8px"></b></div><textarea class="campo" data-rg="ref1" data-voz placeholder="Registre as respostas do paciente"></textarea>
       <p class="fala t">“Perceba as sensações do seu corpo, e me fala quais sentimentos aparecem? Que reações físicas você percebe? Quais pensamentos?”</p>
@@ -430,7 +431,6 @@
       <details><summary>Material que você utiliza do MODO SESSÃO</summary><div class="aplic">
 <ul><li>Ficha de Partida, como referência para compreender as situações relacionadas à queixa.</li><li>Lista do Muro, para compreender o que o paciente evita ou teme.</li><li>Palavras-âncora, para retomar a linguagem dele.</li></ul>
 </div></details>
-      <p class="aviso"><b>Atenção:</b> uma situação candidata da Ficha de Partida não é automaticamente a Memória referencial. Ela precisa corresponder a uma cena concreta e recente.</p>
       <details><summary>Lista do Muro</summary><div class="aplic" id="rg_muro"></div></details>
       <details><summary>Ficha de Partida</summary><div class="aplic" id="rg_ficha"></div></details>
       <details><summary>Aplicação</summary><div class="aplic">
@@ -457,45 +457,40 @@
     <div class="card apoio">
       <h2>2. Ponte ao passado</h2>
       <h3>Memória B</h3>
-      <p class="fala t">“Se conecte com esse <span data-emoref>[sentimento]</span>. Eu vou contar de dez a um. Essa sensação te leva lá no passado, na primeira vez que você sentiu ele. Você não precisa lembrar de nada. Mesmo que você não lembre quando foi a primeira vez, o teu corpo já lembrou. Você não precisa ter certeza se é real ou não, apenas permita-se ir, porque a sensação já está no teu corpo. Voltando: dez, nove, oito. Essa sensação te leva lá para o passado. Sete, seis, cinco. Voltando. Quatro, três, dois, um.”</p>
+      <p class="fala t">“Se conecte com esse <span data-emoref>[sentimento]</span>. Eu vou contar de dez a um. Essa sensação te leva lá no passado, na primeira vez que você sentiu ele. Você não precisa lembrar de nada. Mesmo que você não lembre quando foi a primeira vez, o teu corpo já lembrou. Você não precisa ter certeza se é real ou não, apenas permita-se ir, porque a sensação já está no teu corpo. Voltando: dez, nove, oito. Essa sensação te leva lá para o passado. Sete, seis, cinco. Voltando. Quatro, três, dois, um. Você tem a sensação de dia ou noite?”</p>
       <details><summary>Perguntas</summary><div class="aplic">
 <ol><li>“Você tem a sensação de dia ou noite?”</li><li>“Você tem a sensação de estar sozinho ou acompanhado?”</li><li>“Qual a idade, mais ou menos?”</li><li>“O que está acontecendo aí?”</li><li>“Quais são os sentimentos aí?”</li></ol>
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li><li>“Tem algo a mais aí que você sente, está pensando ou percebendo e queira me falar?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
       <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp1_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp1_dn" value="noite"> Noite</label></p>
       <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp1_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp1_sa" value="acompanhado"> Acompanhado</label></p>
       <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp1_idade" placeholder="nº" style="width:80px"> anos</label> <b data-emoshow="pp1"></b></p>
-      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp1" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
+      <div class="cnt" style="margin-top:10px">O que está acontecendo aí? Quais são os sentimentos aí? Medo do quê? Tem algo a mais aí que você sente, está pensando ou percebendo e queira me falar?</div><textarea class="campo" data-rg="pp1" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Memória C - Desça de novo</h3>
-      <p class="fala t">“Perceba a sensação de <span data-emo="pp1">[desprotegido, rejeitado]</span>. A gente já volta nessa memória dos <span data-idade="pp1"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos <span data-idade="pp1"></span>, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Dia ou noite?”</p>
+      <p class="fala t">“Perceba a sensação de <span data-emo="pp1">[desprotegido, rejeitado]</span>. A gente já volta nessa memória dos <span data-idade="pp1"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos 5 anos, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Sensação de dia ou noite?”</p>
       <details><summary>Perguntas</summary><div class="aplic">
 <ul><li>“Você tem a sensação de dia ou noite?”</li><li>“Você tem a sensação de estar sozinho ou acompanhado?”</li><li>“Qual a idade, mais ou menos?”</li><li>“O que está acontecendo aí?”</li><li>“Quais são os sentimentos aí?”</li></ul>
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
       <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp2_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp2_dn" value="noite"> Noite</label></p>
       <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp2_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp2_sa" value="acompanhado"> Acompanhado</label></p>
       <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp2_idade" placeholder="nº" style="width:80px"> anos</label> <b data-emoshow="pp2"></b></p>
-      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp2" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
+      <div class="cnt" style="margin-top:10px">O que está acontecendo aí? Quais são os sentimentos aí? Medo do quê? Tem algo a mais aí que você sente, está pensando ou percebendo e queira me falar?</div><textarea class="campo" data-rg="pp2" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Memória D - Desça de novo</h3>
-      <p class="fala t">“Perceba a sensação de <span data-emo="pp2">[desprotegido, rejeitado]</span>. A gente já volta nessa memória dos <span data-idade="pp2"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos <span data-idade="pp2"></span>, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Dia ou noite?”</p>
+      <p class="fala t">“Perceba a sensação de <span data-emo="pp2">[desprotegido, rejeitado]</span>. A gente já volta nessa memória dos <span data-idade="pp2"></span>. Mas antes eu vou contar de dez a um, e essa sensação vai te levar antes dos <span data-idade="pp2"></span>, na primeira vez que você se sentiu assim. Voltando: dez, nove, oito. Voltando mais jovem agora. Sete, seis, cinco. Quatro, três, dois, um. Deixa o corpo contar a história. Sensação de dia ou noite?”</p>
       <details><summary>Perguntas</summary><div class="aplic">
 <ul><li>“Você tem a sensação de dia ou noite?”</li><li>“Você tem a sensação de estar sozinho ou acompanhado?”</li><li>“Qual a idade, mais ou menos?”</li><li>“O que está acontecendo aí?”</li><li>“Quais são os sentimentos aí?”</li></ul>
 <p><b>Aprofunde</b></p>
 <ul><li>“Medo do quê?”</li><li>“O que mais você sente?”</li><li>“Qual é a sensação de estar nesse ambiente?”</li><li>“Tem mais algum sentimento?”</li></ul>
 </div></details>
-      <div class="cnt" style="margin-top:10px">Registre as 3 perguntas</div>
       <p class="fala p neut"><b>Dia ou noite?</b> <label><input type="checkbox" data-rgr="pp3_dn" value="dia"> Dia</label><label><input type="checkbox" data-rgr="pp3_dn" value="noite"> Noite</label></p>
       <p class="fala p neut"><b>Sozinho ou acompanhado?</b> <label><input type="checkbox" data-rgr="pp3_sa" value="sozinho"> Sozinho</label><label><input type="checkbox" data-rgr="pp3_sa" value="acompanhado"> Acompanhado</label></p>
       <p class="fala p neut"><label><b>Idade:</b> <input type="number" min="0" max="120" inputmode="numeric" data-rg="pp3_idade" placeholder="nº" style="width:80px"> anos</label> <b data-emoshow="pp3"></b></p>
-      <div class="cnt" style="margin-top:10px">Restante da resposta do paciente</div><textarea class="campo" data-rg="pp3" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
+      <div class="cnt" style="margin-top:10px">O que está acontecendo aí? Quais são os sentimentos aí? Medo do quê? Tem algo a mais aí que você sente, está pensando ou percebendo e queira me falar?</div><textarea class="campo" data-rg="pp3" data-voz placeholder="Registre o restante: o que está acontecendo, sentimentos…"></textarea>
       <h3>Pare de descer</h3>
-      <p class="fala t">“Pode se desconectar da memória. Sente teu corpo aí na cadeira. Escuta minha voz, vai se conectando com o presente.”</p>
-      <h3>Material que você utiliza</h3>
-      <ul><li>O sentimento mais intenso identificado na Memória referencial.</li><li>As respostas e os relatos que surgirem durante essa exploração.</li></ul>
+      <p class="fala t">“Pode se desconectar da memória. Sinta seu corpo aí na cadeira. Escute minha voz e vai se conectando com o presente.”</p>
       <details><summary>Aplicação</summary><div class="aplic">
 <p>Agora você vai utilizar o sentimento identificado na memória referencial: desproteção.</p>
 <p>Você não vai sugerir uma idade, uma pessoa ou uma situação. Vai fazer as perguntas e aguardar as respostas da paciente.</p>
@@ -540,7 +535,8 @@
     </div>
     <div class="card apoio">
       <h2>3. Realidade radical e Revivência neutra</h2>
-      <h3>O que fazer</h3>
+      <details>
+        <summary style="cursor:pointer"><b>O que fazer</b></summary>
       <p>Agora você trabalha cada experiência relatada, começando pela mais antiga.</p>
       <p>O paciente, na posição de adulto e com os conhecimentos que tem hoje, é convidado a olhar para a experiência e falar à criança apenas aquilo que sabe ser verdade.</p>
       <p>A condução deve ajudar o paciente a reconhecer:</p>
@@ -549,9 +545,11 @@
       <p>Depois, avalie a resposta emocional à experiência, conforme o procedimento do material.</p>
       <h3>Material que você utiliza</h3>
       <ul><li>Registro das experiências relatadas durante a Ponte ao passado.</li><li>Idades, sentimentos e descrições de cada experiência.</li><li>Palavras utilizadas pelo próprio paciente.</li></ul>
+      </details>
       <details><summary>Reconsolidação – Experiência B: relatada com <span data-idade="pp1"></span>, Experiência C: <span data-idade="pp2"></span> e Experiência D: <span data-idade="pp3"></span></summary><div class="aplic">
 <h3>Primeira experiência: aproximadamente <span data-idade="pp3"></span></h3>
-<p class="fala t">“Vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp3"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp3"></span> <span data-eco="pp3"></span>”</p>
+<p class="fala t">“De volta ao presente e vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp3"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp3"></span>”</p>
+<div class="ecofull" data-ecofull="pp3" style="white-space:pre-line;margin:6px 0 10px;padding:8px 10px;border-left:3px solid currentColor"></div>
 <details><summary>Perguntas direcionadas</summary><div class="aplic" data-perg="pp3"></div></details>
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
@@ -564,24 +562,18 @@
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rd3" placeholder="Registre a resposta do paciente"></textarea>
-<p>A partir da resposta, você continua investigando e trabalhando o que permanece ativo, sem impor uma conclusão.</p>
 </div></details>
 <details><summary>Revivência neutra</summary><div class="aplic">
-<p>Aqui você não apresenta uma nova experiência. A paciente vai revisitar a mesma cena que acabou de trabalhar, mantendo os elementos que ela própria relatou.</p>
-<p>Vamos imaginar que a experiência dos três anos chegou à neutralidade e a dos seis anos também.</p>
-<p>Você começa pela experiência mais antiga.</p>
 <p class="fala t"><b>Terapeuta:</b> “Agora, para conferir essa neutralidade, imagine revivendo aquela experiência.<br>Tudo permanece como você relatou. Observe seu corpo enquanto passa por esse momento.<br>Quando terminar, diga: terminei.”</p>
 <p class="fala t"><b>Terapeuta:</b> “Se manteve a neutralidade?”</p>
 <p class="fala p neut"><label><input type="checkbox" data-rgr="nD" value="sim"> Sim</label><label><input type="checkbox" data-rgr="nD" value="nao"> Não</label></p>
 <p class="fala t"><b>Terapeuta:</b> “Observe novamente o que você relatou. Como seu corpo reage agora?”</p>
 <p class="fala p"><b>Paciente:</b> “Não sinto aquele aperto.”</p>
-<h3>SUA OBSERVAÇÃO:</h3>
-<p>Se a experiência ainda provoca ativação, o guia orienta retornar à Realidade radical e trabalhar o que permaneceu ativo. Se estiver neutra, você pode seguir para a próxima experiência registrada.</p>
-<p>Você percorre as experiências da mais antiga para a mais recente.</p>
 </div></details>
 <hr class="sep">
 <h3>Segunda experiência: aproximadamente <span data-idade="pp2"></span></h3>
-<p class="fala t">“Vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp2"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp2"></span> <span data-eco="pp2"></span>”</p>
+<p class="fala t">“De volta ao presente e vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp2"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp2"></span>”</p>
+<div class="ecofull" data-ecofull="pp2" style="white-space:pre-line;margin:6px 0 10px;padding:8px 10px;border-left:3px solid currentColor"></div>
 <details><summary>Perguntas direcionadas</summary><div class="aplic" data-perg="pp2"></div></details>
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
@@ -594,24 +586,18 @@
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rr3" placeholder="Registre a resposta do paciente"></textarea>
-<p>A partir da resposta, você continua investigando e trabalhando o que permanece ativo, sem impor uma conclusão.</p>
 </div></details>
 <details><summary>Revivência neutra</summary><div class="aplic">
-<p>Aqui você não apresenta uma nova experiência. A paciente vai revisitar a mesma cena que acabou de trabalhar, mantendo os elementos que ela própria relatou.</p>
-<p>Vamos imaginar que a experiência dos três anos chegou à neutralidade e a dos seis anos também.</p>
-<p>Você começa pela experiência mais antiga.</p>
 <p class="fala t"><b>Terapeuta:</b> “Agora, para conferir essa neutralidade, imagine revivendo aquela experiência.<br>Tudo permanece como você relatou. Observe seu corpo enquanto passa por esse momento.<br>Quando terminar, diga: terminei.”</p>
 <p class="fala t"><b>Terapeuta:</b> “Se manteve a neutralidade?”</p>
 <p class="fala p neut"><label><input type="checkbox" data-rgr="nC" value="sim"> Sim</label><label><input type="checkbox" data-rgr="nC" value="nao"> Não</label></p>
 <p class="fala t"><b>Terapeuta:</b> “Observe novamente o que você relatou. Como seu corpo reage agora?”</p>
 <p class="fala p"><b>Paciente:</b> “Não sinto aquele aperto.”</p>
-<h3>SUA OBSERVAÇÃO:</h3>
-<p>Se a experiência ainda provoca ativação, o guia orienta retornar à Realidade radical e trabalhar o que permaneceu ativo. Se estiver neutra, você pode seguir para a próxima experiência registrada.</p>
-<p>Você percorre as experiências da mais antiga para a mais recente.</p>
 </div></details>
 <hr class="sep">
 <h3>Terceira experiência: aproximadamente <span data-idade="pp1"></span></h3>
-<p class="fala t">“Vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp1"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp1"></span> <span data-eco="pp1"></span>”</p>
+<p class="fala t">“De volta ao presente e vamos olhar para aquela experiência que você relatou, quando tinha aproximadamente <span data-idade="pp1"></span>.<br>Você se lembra de ter descrito uma sensação: <span data-emolist="pp1"></span>”</p>
+<div class="ecofull" data-ecofull="pp1" style="white-space:pre-line;margin:6px 0 10px;padding:8px 10px;border-left:3px solid currentColor"></div>
 <details><summary>Perguntas direcionadas</summary><div class="aplic" data-perg="pp1"></div></details>
 <details><summary>Lista de perguntas</summary><div class="aplic">
 <ul><li>“Uma criança dessa idade consegue controlar tudo o que acontece ao redor dela?”</li><li>“Ela consegue impedir que os adultos façam o que fazem?”</li><li>“E, apesar de não conseguir controlar aquilo, você chegou até aqui?”</li><li>“É uma bebê. Ela pode fazer algo em relação ao que está acontecendo lá fora? Sim ou não?”</li><li>“Mesmo que a mãe grite muito, ela sobrevive? Sim ou não?”</li><li>“Você acredita que hoje a sua mãe ainda é julgada por aquele dia? Sim ou não?”</li><li>“Você pode garantir que esse bebê não vai ser julgado?” Se a resposta for não: “Então, mesmo que seja, ele sobrevive.”</li><li>“Uma criança de dois anos sobrevive sozinha? Então ela não fica sozinha para sempre.”</li></ul>
@@ -624,20 +610,13 @@
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb2" placeholder="Registre a nota e a resposta do paciente"></textarea>
 <p class="fala t">“O que falta para você se sentir neutro nível 10 diante dessa experiência?”</p>
 <div class="cnt" style="margin-top:10px">Resposta do paciente</div><textarea class="campo" data-rg="rb3" placeholder="Registre a resposta do paciente"></textarea>
-<p>A partir da resposta, você continua investigando e trabalhando o que permanece ativo, sem impor uma conclusão.</p>
 </div></details>
 <details><summary>Revivência neutra</summary><div class="aplic">
-<p>Aqui você não apresenta uma nova experiência. A paciente vai revisitar a mesma cena que acabou de trabalhar, mantendo os elementos que ela própria relatou.</p>
-<p>Vamos imaginar que a experiência dos três anos chegou à neutralidade e a dos seis anos também.</p>
-<p>Você começa pela experiência mais antiga.</p>
 <p class="fala t"><b>Terapeuta:</b> “Agora, para conferir essa neutralidade, imagine revivendo aquela experiência.<br>Tudo permanece como você relatou. Observe seu corpo enquanto passa por esse momento.<br>Quando terminar, diga: terminei.”</p>
 <p class="fala t"><b>Terapeuta:</b> “Se manteve a neutralidade?”</p>
 <p class="fala p neut"><label><input type="checkbox" data-rgr="nB" value="sim"> Sim</label><label><input type="checkbox" data-rgr="nB" value="nao"> Não</label></p>
 <p class="fala t"><b>Terapeuta:</b> “Observe novamente o que você relatou. Como seu corpo reage agora?”</p>
 <p class="fala p"><b>Paciente:</b> “Não sinto aquele aperto.”</p>
-<h3>SUA OBSERVAÇÃO:</h3>
-<p>Se a experiência ainda provoca ativação, o guia orienta retornar à Realidade radical e trabalhar o que permaneceu ativo. Se estiver neutra, você pode seguir para a próxima experiência registrada.</p>
-<p>Você percorre as experiências da mais antiga para a mais recente.</p>
 </div></details>
 </div></details>
       <details><summary>Aplicação</summary><div class="aplic">
@@ -757,11 +736,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 61</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 62</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=61"></script>
-<script src="parser.js?v=61"></script>
-<script src="app.js?v=61"></script>
+<script src="roteiros/base.js?v=62"></script>
+<script src="parser.js?v=62"></script>
+<script src="app.js?v=62"></script>
 </body>
 </html>
