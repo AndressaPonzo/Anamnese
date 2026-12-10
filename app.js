@@ -32,7 +32,7 @@ DB.at=DB.at||[];DB.bq=DB.bq||[];
 DB.bq.forEach(b=>(b.gen||[]).forEach(s=>{s.qs=(s.qs||[]).filter(x=>!/^Está em um relacionamento atualmente\?$/.test(String(x.q).trim()))}));
 const persist=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}};
 const baixar=(txt,nome,tipo)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo+";charset=utf-8"}));a.download=nome;a.click()};
-const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="boasvindas"&&$("bv_prox"))$("bv_prox").textContent=A?"Dados básicos e contexto de vida →":"Anamnese – Entrevista de mapeamento →";if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id);window.scrollTo(0,0)};
+const show=id=>{["home","banco","sit","insta","fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"].forEach(x=>$(x).hidden=x!=id);if(id=="setup"||id=="previa")atualizarDemandas();if(id=="boasvindas"&&$("bv_prox"))$("bv_prox").textContent=A?"Dados básicos e contexto de vida →":"Anamnese – Entrevista de mapeamento →";if(id=="pretalk"||id=="devolutiva"||id=="suspiro"||id=="regressao")carregarSessao(id);if(window.rb7Cron)window.rb7Cron(id);window.scrollTo(0,0)};
 
 /* ---------- Início ---------- */
 function home(){stop();A=null;$("sc_cola").value="";$("sc_ok").value="";$("sc_resp").value="";$("sc_man").value="";document.querySelectorAll("[data-rg]").forEach(x=>x.value="");document.querySelectorAll("input[data-rgr]").forEach(x=>x.checked=false);dinamicos();show("home");
@@ -585,4 +585,23 @@ home();
       try{rec.start()}catch(e){est.ativo=false;atual=null;reset()}
     };
   });
+})();
+
+/* ---------- Cronômetro da sessão: visível das Boas Vindas ao Encerramento ---------- */
+(function(){
+  const KC="rb7_cronometro",PAGS=["fluxo","boasvindas","setup","previa","atend","resumo","pretalk","devolutiva","suspiro","regressao","retorno","indicacao","encerramento"];
+  let est={acum:0,ini:null};
+  try{const v=JSON.parse(localStorage.getItem(KC));if(v&&typeof v.acum=="number")est={acum:v.acum,ini:typeof v.ini=="number"?v.ini:null}}catch(e){}
+  const el=$("cron"),tm=$("cron_t"),bt=$("cron_b"),rs=$("cron_r");
+  const ms=()=>est.acum+(est.ini?Date.now()-est.ini:0);
+  const p2=n=>String(n).padStart(2,"0");
+  const fmt=t=>{const s=Math.floor(t/1000);return p2(Math.floor(s/3600))+":"+p2(Math.floor(s%3600/60))+":"+p2(s%60)};
+  const grava=()=>{try{localStorage.setItem(KC,JSON.stringify(est))}catch(e){}};
+  function desenha(){tm.textContent=fmt(ms());bt.textContent=est.ini?"⏸ Parar":"▶ "+(est.acum?"Continuar":"Iniciar");bt.classList.toggle("on",!!est.ini)}
+  bt.onclick=()=>{if(est.ini){est.acum+=Date.now()-est.ini;est.ini=null}else est.ini=Date.now();grava();desenha()};
+  rs.onclick=()=>{if(ms()>0&&!confirm("Zerar o cronômetro?"))return;est={acum:0,ini:null};grava();desenha()};
+  window.rb7Cron=id=>{const v=PAGS.indexOf(id)>=0;el.hidden=!v;document.body.classList.toggle("com-cron",v)};
+  /* novo paciente começa com o cronômetro zerado */
+  $("novo").addEventListener("click",()=>{est={acum:0,ini:null};grava();desenha()});
+  setInterval(desenha,250);desenha();
 })();

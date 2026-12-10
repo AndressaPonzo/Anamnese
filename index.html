@@ -4,14 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anamnese por voz</title>
-<link rel="stylesheet" href="estilo.css?v=64">
+<link rel="stylesheet" href="estilo.css?v=65">
 <style>
 .mic.azul:not(.on){background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .mic.verm:not(.on){background:#c62828;border-color:#c62828;color:#fff}
 .mic.dour:not(.on){background:#c9a227;border-color:#c9a227;color:#1b1b1b}
+#cron{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:#1b1b1b;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#cron[hidden]{display:none}
+#cron .ct{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;min-width:100px;text-align:center}
+#cron button{width:auto;flex:0 0 auto;min-height:36px;height:auto;margin:0;padding:6px 14px;font-size:15px;font-weight:600;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+#cron button.on{background:#c62828;border-color:#c62828}
+#cron button:not(.on):not(#cron_r){background:#1e7e34;border-color:#1e7e34}
+#cron #cron_r{padding:6px 10px}
+body.com-cron{padding-top:calc(52px + env(safe-area-inset-top,0px))}
+body.com-cron .bar{top:calc(52px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
+<div id="cron" hidden role="timer" aria-label="Cronômetro da sessão">
+  <span class="ct" id="cron_t">00:00:00</span>
+  <button type="button" id="cron_b">▶ Iniciar</button>
+  <button type="button" id="cron_r" title="Zerar" aria-label="Zerar cronômetro">↺</button>
+</div>
 <main>
   <datalist id="dl_dem"></datalist>
 
@@ -736,11 +750,11 @@
     <div class="card apoio"><ul><li>Agradecer o paciente pela abertura e pela participação durante toda a sessão.</li><li>Colocar-se à disposição para acompanhar a jornada do paciente daqui em diante.</li><li>Desejar uma boa semana e confirmar a data da próxima sessão e a forma de pagamento combinadas.</li></ul></div>
     <div class="row"><button data-go="indicacao">← Indicação do protocolo</button><button data-go="fluxo">☰ Fluxo da sessão</button><button data-go="home">Início</button></div>
   </section>
-  <div class="cnt" style="text-align:center;margin:20px 0">versão 64</div>
+  <div class="cnt" style="text-align:center;margin:20px 0">versão 65</div>
 </main>
 <script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="background:#c0392b;color:#fff;padding:10px;font:14px sans-serif";d.textContent="Erro no site: "+m+" ("+String(s).split("/").pop()+":"+l+")";document.body.prepend(d)}</script>
-<script src="roteiros/base.js?v=64"></script>
-<script src="parser.js?v=64"></script>
-<script src="app.js?v=64"></script>
+<script src="roteiros/base.js?v=65"></script>
+<script src="parser.js?v=65"></script>
+<script src="app.js?v=65"></script>
 </body>
 </html>
